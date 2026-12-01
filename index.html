@@ -1,0 +1,3106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE METHOD™ × Le Grand Bellevue — 3D Digital Wellness Questionnaire</title>
+
+  <!-- Luxury Editorial Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Three.js + GSAP + Lucide Icons -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --bg-base: #F6F1E7;
+      --bg-gradient: radial-gradient(circle at 50% 35%, #FCF9F3 0%, #F3ECE0 58%, #E6DDD0 100%);
+      --card-bg: rgba(252, 250, 245, 0.28);
+      --card-bg-strong: rgba(252, 250, 245, 0.88);
+      --card-border: rgba(158, 74, 54, 0.26);
+      --card-shadow: 0 24px 60px -16px rgba(42, 34, 28, 0.12);
+      --text-primary: #1F2421;
+      --text-secondary: #3D433F;
+      --text-muted: #5C625E;
+      --accent: #9E4A36;
+      --accent-hover: #853B29;
+      --accent-soft: rgba(158, 74, 54, 0.12);
+      --accent-border: rgba(158, 74, 54, 0.38);
+      --gold: #B68F4C;
+      --gold-soft: rgba(182, 143, 76, 0.14);
+      --input-bg: rgba(255, 255, 255, 0.34);
+      --input-border: rgba(120, 108, 96, 0.30);
+      --hud-bg: rgba(252, 250, 245, 0.45);
+      --hud-border: rgba(158, 74, 54, 0.16);
+      --danger: #B9382C;
+    }
+
+    body[data-theme="evening"] {
+      --bg-base: #0B1014;
+      --bg-gradient: radial-gradient(circle at 50% 35%, #1A242D 0%, #10171D 60%, #090D11 100%);
+      --card-bg: rgba(18, 25, 32, 0.28);
+      --card-bg-strong: rgba(22, 30, 38, 0.88);
+      --card-border: rgba(198, 160, 104, 0.28);
+      --card-shadow: 0 28px 70px -16px rgba(0, 0, 0, 0.55);
+      --text-primary: #F5F1E8;
+      --text-secondary: #D4DCE2;
+      --text-muted: #A1ACB4;
+      --accent: #C9725B;
+      --accent-hover: #DA836C;
+      --accent-soft: rgba(201, 114, 91, 0.16);
+      --accent-border: rgba(201, 114, 91, 0.45);
+      --gold: #D4B06E;
+      --gold-soft: rgba(212, 176, 110, 0.14);
+      --input-bg: rgba(12, 17, 22, 0.36);
+      --input-border: rgba(255, 255, 255, 0.20);
+      --hud-bg: rgba(16, 22, 28, 0.45);
+      --hud-border: rgba(255, 255, 255, 0.12);
+      --danger: #E86B5E;
+    }
+
+    /* Style 2: Liquid Silk & Aura */
+    body[data-style="silk"] {
+      --bg-gradient: radial-gradient(circle at 50% 30%, #FDF8F6 0%, #F5EAE7 58%, #EBDAD6 100%);
+      --card-bg: rgba(255, 248, 246, 0.26);
+      --card-border: rgba(176, 106, 106, 0.28);
+      --accent: #A85D63;
+      --accent-hover: #8E4B50;
+      --accent-soft: rgba(168, 93, 99, 0.12);
+      --accent-border: rgba(168, 93, 99, 0.40);
+      --gold: #CFA082;
+    }
+    body[data-style="silk"][data-theme="evening"] {
+      --bg-gradient: radial-gradient(circle at 50% 30%, #241922 0%, #150F16 60%, #0C080D 100%);
+      --card-bg: rgba(28, 19, 27, 0.28);
+      --card-border: rgba(212, 160, 160, 0.28);
+      --accent: #D48A90;
+      --accent-hover: #E29BA1;
+      --accent-soft: rgba(212, 138, 144, 0.15);
+      --accent-border: rgba(212, 138, 144, 0.45);
+    }
+    body[data-style="silk"] .glass-card { border-radius: 34px; }
+    body[data-style="silk"] .q-block { border-radius: 24px; }
+    body[data-style="silk"] .choice-card,
+    body[data-style="silk"] .text-input,
+    body[data-style="silk"] .textarea-input { border-radius: 18px; }
+
+    /* Style 3: Botanical Atelier */
+    body[data-style="botanical"] {
+      --bg-gradient: radial-gradient(circle at 50% 35%, #F6F8F4 0%, #EBF0E7 60%, #DCE4D7 100%);
+      --card-bg: rgba(246, 249, 244, 0.28);
+      --card-border: rgba(78, 107, 88, 0.28);
+      --accent: #4E6B58;
+      --accent-hover: #3D5545;
+      --accent-soft: rgba(78, 107, 88, 0.12);
+      --accent-border: rgba(78, 107, 88, 0.40);
+      --gold: #A98650;
+    }
+    body[data-style="botanical"][data-theme="evening"] {
+      --bg-gradient: radial-gradient(circle at 50% 35%, #15211B 0%, #0E1612 60%, #080D0A 100%);
+      --card-bg: rgba(14, 23, 18, 0.30);
+      --card-border: rgba(136, 178, 148, 0.28);
+      --accent: #7EB08E;
+      --accent-hover: #94C3A3;
+      --accent-soft: rgba(126, 176, 142, 0.15);
+      --accent-border: rgba(126, 176, 142, 0.45);
+    }
+    body[data-style="botanical"] .glass-card {
+      border-radius: 14px;
+      outline: 1px solid var(--card-border);
+      outline-offset: -8px;
+    }
+
+    /* Style 4: Celestial Gstaad */
+    body[data-style="celestial"] {
+      --bg-gradient: radial-gradient(circle at 50% 35%, #FBF9F4 0%, #F1ECE0 60%, #E3DCCB 100%);
+      --card-bg: rgba(252, 250, 246, 0.24);
+      --card-border: rgba(154, 123, 62, 0.34);
+      --accent: #9A7B3E;
+      --accent-hover: #7F6430;
+      --accent-soft: rgba(154, 123, 62, 0.12);
+      --accent-border: rgba(154, 123, 62, 0.45);
+      --gold: #B8954F;
+    }
+    body[data-style="celestial"][data-theme="evening"] {
+      --bg-gradient: radial-gradient(circle at 50% 35%, #121722 0%, #0A0E16 60%, #05070B 100%);
+      --card-bg: rgba(12, 16, 26, 0.26);
+      --card-border: rgba(216, 184, 114, 0.32);
+      --accent: #D8B872;
+      --accent-hover: #E5C887;
+      --accent-soft: rgba(216, 184, 114, 0.14);
+      --accent-border: rgba(216, 184, 114, 0.48);
+    }
+    body[data-style="celestial"] .glass-card,
+    body[data-style="celestial"] .q-block { border-radius: 6px; }
+    body[data-style="celestial"] .choice-card,
+    body[data-style="celestial"] .text-input,
+    body[data-style="celestial"] .textarea-input,
+    body[data-style="celestial"] .scale-btn { border-radius: 4px; }
+
+    /* Style 5: S-Drive Bio-Resonance (Sage Green + Copper Coil — Stage 02 Science) */
+    body[data-style="sdrive"] {
+      --bg-gradient: radial-gradient(circle at 50% 35%, #F5F8F6 0%, #E7EFEA 58%, #D6E3DC 100%);
+      --card-bg: rgba(246, 251, 248, 0.25);
+      --card-border: rgba(62, 107, 92, 0.34);
+      --accent: #3E6B5C;
+      --accent-hover: #2F5448;
+      --accent-soft: rgba(62, 107, 92, 0.13);
+      --accent-border: rgba(62, 107, 92, 0.44);
+      --gold: #B87A4B;
+    }
+    body[data-style="sdrive"][data-theme="evening"] {
+      --bg-gradient: radial-gradient(circle at 50% 35%, #11221E 0%, #0A1513 60%, #050B0A 100%);
+      --card-bg: rgba(12, 24, 21, 0.28);
+      --card-border: rgba(110, 186, 158, 0.30);
+      --accent: #6EBA9E;
+      --accent-hover: #86CCA9;
+      --accent-soft: rgba(110, 186, 158, 0.15);
+      --accent-border: rgba(110, 186, 158, 0.46);
+      --gold: #D99564;
+    }
+    body[data-style="sdrive"] .glass-card {
+      border-radius: 16px;
+      box-shadow: var(--card-shadow), inset 0 0 0 1px rgba(184, 122, 75, 0.16);
+    }
+
+    /* Style 6: Lipton Epigenetic Cell (Slate Blue + Biophoton Pearl — Stage 03 Science) */
+    body[data-style="epigenetic"] {
+      --bg-gradient: radial-gradient(circle at 50% 35%, #F5F8FB 0%, #E6EEF5 58%, #D6E2ED 100%);
+      --card-bg: rgba(246, 250, 254, 0.25);
+      --card-border: rgba(66, 99, 124, 0.32);
+      --accent: #42637C;
+      --accent-hover: #334E63;
+      --accent-soft: rgba(66, 99, 124, 0.13);
+      --accent-border: rgba(66, 99, 124, 0.44);
+      --gold: #B68F4C;
+    }
+    body[data-style="epigenetic"][data-theme="evening"] {
+      --bg-gradient: radial-gradient(circle at 50% 35%, #12202E 0%, #0B141E 60%, #060B11 100%);
+      --card-bg: rgba(13, 23, 34, 0.28);
+      --card-border: rgba(128, 179, 214, 0.30);
+      --accent: #80B3D6;
+      --accent-hover: #99C5E3;
+      --accent-soft: rgba(128, 179, 214, 0.15);
+      --accent-border: rgba(128, 179, 214, 0.46);
+      --gold: #D8B474;
+    }
+    body[data-style="epigenetic"] .glass-card { border-radius: 26px; }
+
+    /* Style 7: 96-Marker Spectral Lab (Precision Swiss Bio-Spectrometry) */
+    body[data-style="spectrum"] {
+      --bg-gradient: radial-gradient(circle at 50% 35%, #FAF8F4 0%, #EFECE4 58%, #E1DDD2 100%);
+      --card-bg: rgba(252, 250, 246, 0.24);
+      --card-border: rgba(158, 74, 54, 0.30);
+      --accent: #8F4D38;
+      --accent-hover: #753D2B;
+      --accent-soft: rgba(143, 77, 56, 0.12);
+      --accent-border: rgba(143, 77, 56, 0.42);
+      --gold: #4E7A6B;
+    }
+    body[data-style="spectrum"][data-theme="evening"] {
+      --bg-gradient: radial-gradient(circle at 50% 35%, #161820 0%, #0D0F15 60%, #07080C 100%);
+      --card-bg: rgba(15, 17, 24, 0.28);
+      --card-border: rgba(212, 176, 110, 0.30);
+      --accent: #E0A96D;
+      --accent-hover: #EBC08E;
+      --accent-soft: rgba(224, 169, 109, 0.14);
+      --accent-border: rgba(224, 169, 109, 0.45);
+      --gold: #6EBA9E;
+    }
+    body[data-style="spectrum"] .glass-card,
+    body[data-style="spectrum"] .q-block { border-radius: 10px; }
+
+    /* Pure 3D Inspection Mode */
+    body.pure-3d-mode #bg-canvas {
+      pointer-events: auto;
+      cursor: grab;
+    }
+    body.pure-3d-mode #bg-canvas:active {
+      cursor: grabbing;
+    }
+    body.pure-3d-mode #main-card {
+      opacity: 0 !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+      transform: scale(0.98);
+      transition: opacity 0.35s ease, visibility 0.35s ease, transform 0.35s ease;
+    }
+    body.pure-3d-mode .telemetry-dock {
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+    .pure-3d-banner {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 48;
+      background: var(--card-bg-strong);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--accent-border);
+      border-radius: 999px;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: var(--card-shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      font-size: 12.5px;
+      color: var(--text-primary);
+    }
+    body.pure-3d-mode .pure-3d-banner {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Science Bridge Callout inside Questionnaire */
+    .science-bridge {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 16px;
+      margin-top: 14px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      font-size: 12.8px;
+      line-height: 1.55;
+      color: var(--text-primary);
+    }
+    .science-bridge-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* Live S-Drive & Epigenetic Bio-Telemetry Dock */
+    .telemetry-dock {
+      width: min(820px, 100%);
+      margin-bottom: 14px;
+      z-index: 35;
+      background: var(--hud-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 12px 16px;
+      box-shadow: var(--card-shadow);
+      transition: all 0.35s ease;
+      font-size: 12px;
+    }
+    @media (min-width: 1420px) {
+      .telemetry-dock {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        width: 280px;
+        margin-bottom: 0;
+      }
+    }
+    .telemetry-dock.minimized {
+      width: auto;
+      padding: 8px 14px;
+      border-radius: 999px;
+    }
+    .telemetry-dock.minimized .telemetry-body {
+      display: none;
+    }
+    .telemetry-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .telemetry-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4E9A76;
+      box-shadow: 0 0 8px rgba(78, 154, 118, 0.75);
+      display: inline-block;
+    }
+    .pillar-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      margin: 10px 0;
+    }
+    .pillar-chip {
+      padding: 5px 6px;
+      border-radius: 8px;
+      font-size: 9.5px;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 0.04em;
+      border: 1px solid var(--input-border);
+      opacity: 0.52;
+      transition: all 0.25s ease;
+    }
+    .pillar-chip.active {
+      opacity: 1;
+      transform: translateY(-1px);
+    }
+    .pillar-p1.active { background: rgba(158, 74, 54, 0.18); border-color: #9E4A36; color: var(--text-primary); }
+    .pillar-p2.active { background: rgba(62, 107, 92, 0.20); border-color: #3E6B5C; color: var(--text-primary); }
+    .pillar-p3.active { background: rgba(66, 99, 124, 0.20); border-color: #42637C; color: var(--text-primary); }
+
+    .tier-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      font-size: 12.5px;
+      margin-top: 7px;
+    }
+    .tier-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 7px;
+    }
+
+    /* Style Switcher Strip */
+    .style-bar {
+      width: min(820px, 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--hud-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+    }
+    .style-bar-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .style-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .style-pill {
+      background: transparent;
+      border: 1px solid var(--input-border);
+      color: var(--text-secondary);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .style-pill:hover {
+      border-color: var(--accent-border);
+      color: var(--text-primary);
+    }
+    .style-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background: var(--bg-gradient);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      transition: background 0.6s ease, color 0.4s ease;
+    }
+
+    .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .lora { font-family: 'Lora', Georgia, serif; }
+
+    /* Fullscreen Three.js Canvas */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Top Luxury HUD */
+    .hud-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: var(--hud-bg);
+      border-bottom: 1px solid var(--hud-border);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      transition: background 0.4s ease, border-color 0.4s ease;
+    }
+
+    .hud-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .hud-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--accent-border);
+      background: #FAF6EE;
+      flex-shrink: 0;
+    }
+
+    .hud-title-wrap {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .hud-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hud-subtitle {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hud-progress-wrap {
+      flex: 1;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .hud-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      white-space: nowrap;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .hud-progress-track {
+      height: 5px;
+      border-radius: 999px;
+      background: var(--input-border);
+      overflow: hidden;
+    }
+
+    .hud-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--gold));
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hud-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .hud-btn {
+      background: transparent;
+      border: 1px solid var(--input-border);
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .hud-btn:hover {
+      border-color: var(--accent-border);
+      color: var(--text-primary);
+      background: var(--accent-soft);
+    }
+
+    .hud-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Section Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 12, 14, 0.45);
+      backdrop-filter: blur(4px);
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .section-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(360px, 92vw);
+      height: 100vh;
+      background: var(--card-bg-strong);
+      backdrop-filter: blur(24px);
+      border-left: 1px solid var(--card-border);
+      z-index: 55;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transform: translateX(100%);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+    }
+    .section-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--input-border);
+    }
+
+    .drawer-item {
+      text-align: left;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      transition: all 0.2s ease;
+    }
+    .drawer-item:hover {
+      background: var(--accent-soft);
+      color: var(--text-primary);
+    }
+    .drawer-item.current {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Main Content Container */
+    .stage-wrapper {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      padding: 86px 20px 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .glass-card {
+      width: min(820px, 100%);
+      background: var(--card-bg);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      box-shadow: var(--card-shadow);
+      padding: 36px 40px;
+      transition: background 0.4s ease, border-color 0.4s ease;
+    }
+
+    /* Hero / Welcome Styling */
+    .hero-banner {
+      width: 100%;
+      height: 210px;
+      border-radius: 16px;
+      object-fit: cover;
+      margin-bottom: 24px;
+      border: 1px solid var(--card-border);
+    }
+
+    .consultation-photo {
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      object-position: center 20%;
+      border-radius: 16px;
+      margin: 18px 0 22px;
+      border: 1px solid var(--card-border);
+    }
+
+    .logo-center {
+      display: block;
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent-border);
+      background: #FAF6EE;
+      margin: 0 auto 16px;
+      box-shadow: 0 10px 26px rgba(158, 74, 54, 0.18);
+    }
+
+    .stage-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    h1.main-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(30px, 4.4vw, 44px);
+      font-weight: 600;
+      line-height: 1.12;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    h2.sub-title {
+      font-family: 'Lora', Georgia, serif;
+      font-size: clamp(18px, 2.4vw, 22px);
+      font-weight: 500;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .italic-tagline {
+      font-family: 'Lora', Georgia, serif;
+      font-style: italic;
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .intro-copy {
+      font-size: 14.5px;
+      line-height: 1.68;
+      color: var(--text-secondary);
+      margin-bottom: 22px;
+    }
+
+    .intro-copy p + p { margin-top: 8px; }
+
+    .section-header-box {
+      padding-bottom: 20px;
+      margin-bottom: 26px;
+      border-bottom: 1px solid var(--input-border);
+    }
+
+    .section-desc {
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      margin-top: 8px;
+    }
+
+    /* Question Blocks */
+    .question-list {
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .q-block {
+      padding: 20px 22px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid var(--input-border);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+    body[data-theme="evening"] .q-block {
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .q-block.has-error {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 3px rgba(185, 56, 44, 0.16);
+    }
+    .q-block.conditional-block {
+      border-left: 3px solid var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .q-label {
+      display: block;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.48;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .q-req {
+      color: var(--accent);
+      margin-left: 4px;
+      font-weight: 700;
+    }
+
+    .q-helper {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .q-error-msg {
+      font-size: 12px;
+      color: var(--danger);
+      font-weight: 600;
+      margin-top: 8px;
+      display: none;
+    }
+    .q-block.has-error .q-error-msg {
+      display: block;
+    }
+
+    /* Inputs */
+    .text-input, .textarea-input {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+      border-radius: 11px;
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .text-input:focus, .textarea-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .textarea-input {
+      min-height: 92px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    /* Choice Cards (Radio / Checkbox) */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 9px;
+      margin-top: 8px;
+    }
+    .options-grid.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .choice-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--input-border);
+      background: var(--input-bg);
+      cursor: pointer;
+      font-size: 13.5px;
+      line-height: 1.4;
+      color: var(--text-primary);
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+    .choice-card:hover {
+      border-color: var(--accent-border);
+      transform: translateY(-1px);
+    }
+    .choice-card.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .choice-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1px solid var(--input-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: all 0.18s ease;
+    }
+    .choice-card.selected .choice-badge {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    /* Linear Scale */
+    .scale-wrap {
+      margin-top: 10px;
+    }
+    .scale-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .scale-btn {
+      flex: 1;
+      min-width: 42px;
+      height: 44px;
+      border-radius: 11px;
+      border: 1px solid var(--input-border);
+      background: var(--input-bg);
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .scale-btn:hover {
+      border-color: var(--accent-border);
+    }
+    .scale-btn.selected {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(158, 74, 54, 0.25);
+    }
+    .scale-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 7px;
+    }
+
+    /* Matrix Table */
+    .matrix-scroll {
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 13px;
+    }
+    .matrix-table th {
+      padding: 8px 4px;
+      text-align: center;
+      font-size: 11px;
+      line-height: 1.25;
+      font-weight: 600;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--input-border);
+      word-wrap: break-word;
+    }
+    .matrix-table th:first-child {
+      text-align: left;
+      width: 32%;
+    }
+    .matrix-table td {
+      padding: 10px 6px;
+      text-align: center;
+      border-bottom: 1px solid rgba(128, 128, 128, 0.12);
+    }
+    .matrix-table td:first-child {
+      text-align: left;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+    .matrix-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1.5px solid var(--input-border);
+      background: var(--input-bg);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s ease;
+    }
+    .matrix-dot.selected {
+      background: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .matrix-dot.selected::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #FFF;
+    }
+
+    /* File Upload */
+    .upload-zone {
+      border: 1.5px dashed var(--accent-border);
+      border-radius: 14px;
+      padding: 22px;
+      text-align: center;
+      background: var(--accent-soft);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin-top: 8px;
+    }
+    .upload-zone:hover {
+      border-color: var(--accent);
+    }
+
+    /* Navigation & Primary Buttons */
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid var(--input-border);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+      border: none;
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 24px rgba(158, 74, 54, 0.26);
+      transition: all 0.22s ease;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(158, 74, 54, 0.34);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1px solid var(--input-border);
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+    .btn-secondary:hover {
+      border-color: var(--accent-border);
+      color: var(--text-primary);
+      background: var(--accent-soft);
+    }
+
+    .copyright-note {
+      margin-top: 24px;
+      font-size: 11.5px;
+      line-height: 1.55;
+      font-style: italic;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Summary Cards */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 22px 0;
+    }
+    .summary-stat {
+      padding: 16px;
+      border-radius: 14px;
+      background: var(--input-bg);
+      border: 1px solid var(--input-border);
+    }
+    .summary-stat-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+    .summary-stat-val {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+
+    @media (max-width: 980px) {
+      .hud-progress-wrap { display: none; }
+    }
+    @media (max-width: 720px) {
+      .glass-card { padding: 24px 20px; border-radius: 18px; }
+      .options-grid { grid-template-columns: 1fr; }
+      .hud-bar { padding: 10px 14px; }
+    }
+  </style>
+</head>
+<body data-theme="ivory">
+
+  <!-- Three.js 3D Sanctuary Canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Top Luxury HUD -->
+  <header class="hud-bar">
+    <div class="hud-brand">
+      <img class="hud-logo" src="https://storage.tally.so/0d89ff8a-2dd3-4c99-9ce6-24898cf0200c/TM-LOGO-WITH-SLOGAN-IVORY-BACK.png" alt="THE METHOD Logo" onerror="this.style.display='none'" />
+      <div class="hud-title-wrap">
+        <span class="hud-eyebrow" id="hud-stage-label">THE METHOD™ × LE GRAND BELLEVUE</span>
+        <span class="hud-subtitle" id="hud-section-label">Stage 1 · Bellevue Guest Experience</span>
+      </div>
+    </div>
+
+    <div class="hud-progress-wrap">
+      <div class="hud-progress-meta">
+        <span id="hud-step-text">Step 1 of 10</span>
+        <span id="hud-pct-text">0%</span>
+      </div>
+      <div class="hud-progress-track">
+        <div class="hud-progress-fill" id="hud-progress-fill"></div>
+      </div>
+    </div>
+
+    <div class="hud-actions">
+      <button class="hud-btn" id="btn-pure-3d" title="Fade questionnaire to inspect and orbit the 3D scientific sculpture">
+        <i data-lucide="atom" style="width:14px;height:14px;"></i>
+        <span>3D Lab View</span>
+      </button>
+      <button class="hud-btn" id="btn-preview-mode" title="Allow navigating between sections without filling every required field">
+        <i data-lucide="compass" style="width:14px;height:14px;"></i>
+        <span>Preview Mode</span>
+      </button>
+      <button class="hud-btn" id="btn-theme-toggle" title="Switch between Bellevue Ivory and Alpine Evening">
+        <i data-lucide="moon" id="theme-icon" style="width:14px;height:14px;"></i>
+        <span id="theme-label">Evening</span>
+      </button>
+      <button class="hud-btn" id="btn-open-drawer">
+        <i data-lucide="list" style="width:14px;height:14px;"></i>
+        <span>Journey Map</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Journey Map Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="section-drawer" id="section-drawer">
+    <div class="drawer-header">
+      <div>
+        <div class="hud-eyebrow">Journey Map</div>
+        <div class="serif" style="font-size:22px;font-weight:600;">THE METHOD™</div>
+      </div>
+      <button class="hud-btn" id="btn-close-drawer">
+        <i data-lucide="x" style="width:15px;height:15px;"></i>
+      </button>
+    </div>
+    <div id="drawer-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+    <div style="margin-top:auto;padding-top:16px;border-top:1px solid var(--input-border);display:flex;flex-direction:column;gap:8px;">
+      <button class="hud-btn" id="btn-demo-sophie" style="justify-content:center;border-color:var(--accent-border);color:var(--accent);font-weight:600;">
+        <i data-lucide="sparkles" style="width:14px;height:14px;"></i>
+        <span>Load Sample Guest (Sophie · 2 Nights)</span>
+      </button>
+      <button class="hud-btn" id="btn-reset-all" style="justify-content:center;">
+        <i data-lucide="rotate-ccw" style="width:14px;height:14px;"></i>
+        <span>Reset Saved Answers</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Pure 3D Inspection Floating Banner -->
+  <div class="pure-3d-banner" id="pure-3d-banner">
+    <i data-lucide="orbit" style="width:16px;height:16px;color:var(--accent);"></i>
+    <span><strong>3D Science Lab View</strong> · Drag to orbit, scroll to zoom</span>
+    <button class="hud-btn active" id="btn-exit-pure-3d">Return to Questionnaire</button>
+  </div>
+
+  <!-- Main Questionnaire Stage -->
+  <main class="stage-wrapper">
+    <div class="style-bar" id="style-bar" style="border-radius:18px;padding:10px 16px;">
+      <span class="style-bar-label">
+        <i data-lucide="flask-conical" style="width:13px;height:13px;color:var(--accent);"></i>
+        <span>Sanctuary & Science Worlds</span>
+      </span>
+      <div class="style-pills">
+        <button type="button" class="style-pill active" data-style="sanctuary">1 · Alpine Sanctuary</button>
+        <button type="button" class="style-pill" data-style="silk">2 · Liquid Silk</button>
+        <button type="button" class="style-pill" data-style="botanical">3 · Botanical Atelier</button>
+        <button type="button" class="style-pill" data-style="celestial">4 · Celestial Gstaad</button>
+        <button type="button" class="style-pill" data-style="sdrive">5 · S-Drive Resonance</button>
+        <button type="button" class="style-pill" data-style="epigenetic">6 · Epigenetic Cell</button>
+        <button type="button" class="style-pill" data-style="spectrum">7 · 96-Marker Spectrum</button>
+      </div>
+    </div>
+
+    <!-- Live S-Drive & Epigenetic Bio-Telemetry Dock -->
+    <aside class="telemetry-dock" id="telemetry-dock">
+      <div class="telemetry-header" id="telemetry-toggle" title="Toggle Live Bio-Telemetry">
+        <div style="display:flex;align-items:center;gap:7px;">
+          <span class="telemetry-dot"></span>
+          <span style="font-weight:700;letter-spacing:0.08em;text-transform:uppercase;font-size:10.5px;color:var(--text-primary);">S-Drive Bio-Telemetry</span>
+        </div>
+        <span id="telemetry-count-badge" style="font-weight:700;color:var(--accent);font-size:11px;">0 / 96</span>
+      </div>
+      <div class="telemetry-body" id="telemetry-body">
+        <div class="pillar-strip">
+          <div class="pillar-chip pillar-p1 active" id="pil-1">01 Concierge</div>
+          <div class="pillar-chip pillar-p2" id="pil-2">02 S-Drive</div>
+          <div class="pillar-chip pillar-p3" id="pil-3">03 Roadmap</div>
+        </div>
+        <svg id="telemetry-wave" viewBox="0 0 240 42" style="width:100%;height:42px;display:block;margin:4px 0;">
+          <path id="wave-path-bg" d="M0,21 Q60,21 120,21 T240,21" fill="none" stroke="rgba(158,74,54,0.22)" stroke-width="1.5" />
+          <path id="wave-path-fg" d="M0,21 Q60,8 120,21 T240,21" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted);margin-top:2px;">
+          <span id="telemetry-system-label">Bellevue Stay Context</span>
+          <span>1,100m Gstaad</span>
+        </div>
+        <div style="font-size:10.5px;color:var(--text-secondary);margin-top:6px;padding-top:6px;border-top:1px solid var(--input-border);line-height:1.4;">
+          4 hair strands · Hamburg 800+ markers → <strong>96 indicators</strong> · 90-day renewal
+        </div>
+      </div>
+    </aside>
+
+    <section class="glass-card" id="main-card"></section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE TWO-STAGE QUESTIONNAIRE DATA (Stage 1 + Stage 2)
+    // =========================================================================
+    const COPYRIGHT_TEXT = "© 2026 THE METHOD™ by Jelena. All rights reserved. The original content and structure of this questionnaire are intended exclusively for personal wellness assessment through THE METHOD™. Unauthorised reproduction, adaptation, distribution or commercial use is prohibited without prior written permission.";
+
+    const JOURNEY_STEPS = [
+      {
+        id: "stage1_bellevue",
+        stage: "Stage 1 · Bellevue Stay",
+        title: "THE METHOD × LE GRAND BELLEVUE",
+        eyebrow: "STAGE 1 OF 2 · BELLEVUE GUEST QUESTIONS (2–3 MIN)",
+        palette: { core: 0x9E4A36, ring: 0xC5A059, fog: 0xF3ECE0, cam: [0, 1.4, 9.2], look: [0, 0.3, 0] }
+      },
+      {
+        id: "stage1_thanks",
+        stage: "Stage 1 Complete",
+        title: "Thank you for sharing your goals.",
+        eyebrow: "TRANSITION · PERSONAL WELLNESS QUESTIONNAIRE",
+        palette: { core: 0xB68F4C, ring: 0x9E4A36, fog: 0xF4EDE1, cam: [1.8, 2.0, 8.2], look: [0, 0.5, 0] }
+      },
+      {
+        id: "stage2_welcome",
+        stage: "Stage 2 · Discovery",
+        title: "A Journey Designed Around You",
+        eyebrow: "STAGE 2 OF 2 · EPIX LIFE DISCOVERY (12–15 MIN)",
+        palette: { core: 0x9E4A36, ring: 0xD4B06E, fog: 0xEFE7D8, cam: [-1.5, 1.6, 8.5], look: [0, 0.4, 0] }
+      },
+      {
+        id: "sec_profile",
+        stage: "Section 1 of 7",
+        title: "Profile & Personal Goals",
+        eyebrow: "STAGE 2 · PROFILE & BIO-INDIVIDUALITY",
+        desc: "Let us begin with your personal details and what a meaningful 90-day transformation looks like for you.",
+        palette: { core: 0xB68F4C, ring: 0x9E4A36, fog: 0xF3ECE0, cam: [2.2, 1.2, 8.0], look: [0, 0.2, 0] }
+      },
+      {
+        id: "sec_baseline",
+        stage: "Section 2 of 7",
+        title: "SELF-AWARENESS · YOUR WELLNESS BASELINE",
+        eyebrow: "STAGE 2 · SELF-AWARENESS",
+        desc: "Take a moment to reflect on how you feel today. Your responses help us understand your current wellbeing and identify priorities for your personalised journey.",
+        palette: { core: 0x6F867D, ring: 0xC5A059, fog: 0xEAF0EC, cam: [-2.4, 1.8, 7.8], look: [0, 0.3, 0] }
+      },
+      {
+        id: "sec_sleep",
+        stage: "Section 3 of 7",
+        title: "Sleep & Recovery",
+        eyebrow: "STAGE 2 · RESTORATION",
+        desc: "Understanding your sleep architecture and evening restoration patterns.",
+        palette: { core: 0x4A607A, ring: 0xA8BED4, fog: 0xE6ECF2, cam: [0.6, 2.8, 7.6], look: [0, 0.4, 0] }
+      },
+      {
+        id: "sec_digestive",
+        stage: "Section 4 of 7",
+        title: "Digestive Health",
+        eyebrow: "STAGE 2 · GUT & MICROBIOME",
+        desc: "Gentle questions about digestive comfort, regularity, and food tolerance.",
+        palette: { core: 0x8F7A4E, ring: 0xB68F4C, fog: 0xF2EDE2, cam: [-1.8, 0.8, 8.3], look: [0, 0.2, 0] }
+      },
+      {
+        id: "sec_medical",
+        stage: "Section 5 of 7",
+        title: "Medical History, Medications & Tests",
+        eyebrow: "STAGE 2 · CLINICAL CONTEXT",
+        desc: "Clinical context, current medications, supplements, and optional recent blood test upload.",
+        palette: { core: 0x8C5A64, ring: 0xC99E9A, fog: 0xF2E9EA, cam: [2.5, 2.2, 8.4], look: [0, 0.4, 0] }
+      },
+      {
+        id: "sec_nutrition",
+        stage: "Section 6 of 7",
+        title: "Nutrition, Hydration & Habits",
+        eyebrow: "STAGE 2 · NOURISHMENT",
+        desc: "Your daily nourishment, hydration, allergies, and lifestyle exposures.",
+        palette: { core: 0x5E7E69, ring: 0xC5A059, fog: 0xEBF1EC, cam: [-2.0, 2.3, 7.9], look: [0, 0.3, 0] }
+      },
+      {
+        id: "sec_movement",
+        stage: "Section 7 of 7",
+        title: "Movement, Lifestyle & Final Acknowledgements",
+        eyebrow: "STAGE 2 · MOVEMENT & BIO-INDIVIDUALITY",
+        desc: "Your physical activity, daily environment, readiness for change, and final acknowledgements.",
+        palette: { core: 0x9E4A36, ring: 0xD4B06E, fog: 0xF4ECE2, cam: [0, 1.9, 7.4], look: [0, 0.4, 0] }
+      },
+      {
+        id: "sec_complete",
+        stage: "Journey Complete",
+        title: "Your Personal Wellness Profile is Ready",
+        eyebrow: "THE METHOD™ · DISCOVERY COMPLETE",
+        palette: { core: 0xD4B06E, ring: 0x9E4A36, fog: 0xF7F1E5, cam: [0, 1.2, 6.8], look: [0, 0.5, 0] }
+      }
+    ];
+
+    // Question definitions by stepId
+    const QUESTIONS_BY_STEP = {
+      stage1_bellevue: [
+        { id: "s1_q1", num: "1.", label: "When will you be staying at Le Grand Bellevue?", type: "text", required: true, helper: "Please include your arrival and departure dates.", placeholder: "Arrival – departure (DD/MM/YYYY)" },
+        { id: "s1_q2", num: "2.", label: "Is there anything related to your wellness goals you would like to focus on specifically during your stay?", type: "textarea", required: true, placeholder: "Share your priorities, if any." },
+        { id: "s1_q3", num: "3.", label: "Which spa treatment experiences interest you most?", type: "checkboxes", required: true, options: [
+          "Deep relaxation and stress recovery",
+          "Massage and muscle recovery",
+          "Facial treatments and skin vitality",
+          "Lymphatic care",
+          "Movement, yoga and fitness",
+          "Guidance on suitable treatments",
+          "I am open to personalised recommendations"
+        ]},
+        { id: "s1_q4", num: "4.", label: "Have you already booked any spa treatments?", type: "text", required: true, placeholder: "Which treatments? Or write ‘Not yet’." }
+      ],
+
+      sec_profile: [
+        { id: "q1", num: "Q1.", label: "Full name", type: "text", required: true, placeholder: "Your full name" },
+        { id: "q2", num: "Q2.", label: "Email address", type: "email", required: true, placeholder: "name@example.com" },
+        { id: "q3", num: "Q3.", label: "Telephone number", type: "tel", required: false, placeholder: "+41 ..." },
+        { id: "q4", num: "Q4.", label: "Date of birth (DD.MM.YYYY)", type: "text", required: true, helper: "Please type your date of birth, for example 31.10.1987.", placeholder: "DD.MM.YYYY" },
+        { id: "q5", num: "Q5.", label: "Sex assigned at birth", type: "radio", required: true, options: ["Female", "Male", "Intersex", "Prefer not to answer"] },
+        { id: "q6", num: "Q6.", label: "Height in centimetres", type: "number", required: true, placeholder: "e.g. 172" },
+        { id: "q7", num: "Q7.", label: "Current weight in kilograms", type: "number", required: true, placeholder: "e.g. 64" },
+        { id: "q8", num: "Q8.", label: "Has your weight changed significantly during the past six months?", type: "radio", required: true, options: ["No significant change", "I have lost weight", "I have gained weight"] },
+        { id: "q8a", num: "Q8a.", label: "Was this weight change intentional?", type: "radio", required: true, conditional: (a) => a.q8 === "I have lost weight" || a.q8 === "I have gained weight", options: ["Yes", "No", "Partly"] },
+        { id: "q9", num: "Q9.", label: "What would you most like to improve through THE METHOD™?", type: "radio", required: true, options: [
+          "Energy & overall wellbeing",
+          "Sleep & recovery",
+          "Digestive health",
+          "Weight & body composition",
+          "Strength & physical performance",
+          "Stress & emotional wellbeing",
+          "Healthy ageing & longevity",
+          "Skin & healthy appearance",
+          "General wellness — I would like a full overview",
+          "Other"
+        ]},
+        { id: "q10", num: "Q10.", label: "What would a successful outcome look or feel like for you over the next 90 days?", type: "textarea", required: true, placeholder: "Describe how you would like to feel..." },
+        { id: "q11", num: "Q11.", label: "Have you previously followed a structured wellness, nutrition or lifestyle programme?", type: "radio", required: true, options: ["Yes", "No"] },
+        { id: "q11a", num: "Q11a.", label: "Is there anything from that experience that would be useful for your practitioner to know?", type: "textarea", required: false, conditional: (a) => a.q11 === "Yes", placeholder: "Optional notes..." }
+      ],
+
+      sec_baseline: [
+        {
+          id: "q12", num: "Q12.", label: "How would you rate your current wellbeing?", type: "matrix", required: true,
+          columns: ["1 Very low", "2", "3", "4", "5 Excellent/Very high"],
+          rows: ["Energy", "Sleep quality", "Digestive comfort", "Mental clarity", "Overall wellbeing", "Daily stress"]
+        },
+        { id: "q12a", num: "Q12a.", label: "How stable is your energy throughout the day?", type: "scale", required: true, min: 1, max: 5, minLabel: "Very unstable", maxLabel: "Very stable" },
+        { id: "q13", num: "Q13.", label: "Which concerns are you currently experiencing?", type: "checkboxes", required: true, options: [
+          "Fatigue", "Difficulty falling asleep", "Night waking", "Unrefreshed sleep", "Stress",
+          "Anxiety or low mood", "Brain fog", "Headaches", "Bloating", "Constipation",
+          "Diarrhoea", "Reflux", "Food-related discomfort", "Joint or muscular discomfort",
+          "Slow recovery", "Skin concerns", "Hair concerns", "Hormonal concerns",
+          "Frequent infections", "Other", "None currently"
+        ]},
+        { id: "q14", num: "Q14.", label: "Which ONE currently has the greatest impact on your wellbeing?", type: "radio", required: true, options: [
+          "Fatigue", "Difficulty falling asleep", "Night waking", "Unrefreshed sleep", "Stress",
+          "Anxiety or low mood", "Brain fog", "Headaches", "Bloating", "Constipation",
+          "Diarrhoea", "Reflux", "Food-related discomfort", "Joint or muscular discomfort",
+          "Slow recovery", "Skin concerns", "Hair concerns", "Hormonal concerns",
+          "Frequent infections", "Other"
+        ]}
+      ],
+
+      sec_sleep: [
+        { id: "q15", num: "Q15.", label: "How many hours do you usually sleep each night?", type: "radio", required: true, options: ["Less than 5", "5–6", "6–7", "7–8", "8–9", "More than 9"] },
+        { id: "q15a", num: "Q15a.", label: "On average, how long does it take you to fall asleep?", type: "radio", required: true, options: ["Less than 15 minutes", "15–30 minutes", "30–60 minutes", "More than 60 minutes"] },
+        { id: "q16", num: "Q16.", label: "Which sleep patterns regularly apply to you?", type: "checkboxes", required: true, options: [
+          "Difficulty falling asleep", "Waking during the night", "Waking too early",
+          "Restless or disrupted sleep", "Snoring", "Diagnosed sleep apnoea",
+          "Night sweats", "Racing thoughts", "Waking feeling unrefreshed", "None"
+        ]},
+        { id: "q16a", num: "Q16a.", label: "How many times do you usually wake during the night?", type: "radio", required: true, options: ["0", "1", "2", "3 or more"] },
+        { id: "q17", num: "Q17.", label: "Do you use prescription medication, over-the-counter products or supplements to support sleep?", type: "radio", required: true, options: ["Yes", "No"] },
+        { id: "q17a", num: "Q17a.", label: "Please tell us what you use for sleep.", type: "textarea", required: true, conditional: (a) => a.q17 === "Yes", placeholder: "List products, doses, or frequency..." },
+        { id: "q18", num: "Q18.", label: "How often do you intentionally make time for recovery or relaxation?", type: "radio", required: true, options: ["Daily", "Several times per week", "About once per week", "Occasionally", "Rarely or never"] },
+        { id: "q18a", num: "Q18a.", label: "How refreshed do you usually feel when you wake in the morning?", type: "scale", required: true, min: 1, max: 5, minLabel: "Not refreshed", maxLabel: "Very refreshed" }
+      ],
+
+      sec_digestive: [
+        { id: "q19", num: "Q19.", label: "How often do you usually have a bowel movement?", type: "radio", required: true, options: ["More than once per day", "Once per day", "Every second day", "2–3 times per week", "Less than twice per week", "Varies significantly"] },
+        { id: "q20", num: "Q20.", label: "Which best describes your usual bowel pattern?", type: "radio", required: true, options: ["Generally well-formed and easy to pass", "Often hard or difficult to pass", "Often loose", "Alternates between hard and loose", "Varies / no consistent pattern", "Unsure"] },
+        { id: "q21", num: "Q21.", label: "How often do you experience bloating or abdominal discomfort?", type: "radio", required: true, options: ["Never", "Rarely", "Occasionally", "Frequently", "Most days"] },
+        { id: "q22", num: "Q22.", label: "How often do you experience reflux, heartburn or upper-abdominal discomfort?", type: "radio", required: true, options: ["Never", "Rarely", "Occasionally", "Frequently", "Most days"] },
+        { id: "q23", num: "Q23.", label: "Have you been diagnosed with a digestive or gastrointestinal condition?", type: "radio", required: true, options: ["Yes", "No"] },
+        { id: "q23a", num: "Q23a.", label: "Which condition(s)?", type: "checkboxes", required: true, conditional: (a) => a.q23 === "Yes", options: [
+          "IBS", "IBD / Crohn's disease / ulcerative colitis", "Coeliac disease", "Gastritis",
+          "Reflux / GERD", "SIBO", "Diverticular disease", "Gallbladder condition", "Pancreatic condition", "Other"
+        ]},
+        { id: "q24", num: "Q24.", label: "Have you taken antibiotics during the past 12 months?", type: "radio", required: true, options: ["No", "Yes — once", "Yes — more than once", "Unsure"] },
+        { id: "q25", num: "Q25.", label: "How do you tolerate fermented or cultured foods?", type: "radio", required: true, options: ["I tolerate them well", "I tolerate some but not others", "They tend to cause symptoms", "I avoid them for another reason", "I don't usually consume them / unsure"] },
+        { id: "q25a", num: "Q25a.", label: "Please tell us which fermented or cultured foods you avoid or do not tolerate.", type: "textarea", required: true, conditional: (a) => ["I tolerate some but not others", "They tend to cause symptoms", "I avoid them for another reason"].includes(a.q25), placeholder: "e.g. kefir, kombucha, sauerkraut..." }
+      ],
+
+      sec_medical: [
+        { id: "q26", num: "Q26.", label: "Are you currently under the care of a doctor or medical specialist?", type: "radio", required: true, options: ["Yes", "No"] },
+        { id: "q26a", num: "Q26a.", label: "Please briefly explain why.", type: "textarea", required: true, conditional: (a) => a.q26 === "Yes", placeholder: "Brief explanation..." },
+        { id: "q27", num: "Q27.", label: "Do you currently have, or have you previously been diagnosed with, any relevant medical conditions?", type: "checkboxes", required: true, options: [
+          "Cardiovascular condition", "High or low blood pressure", "Cholesterol/lipid condition",
+          "Diabetes or blood-sugar condition", "Thyroid condition", "Kidney condition", "Liver condition",
+          "Autoimmune condition", "Neurological condition", "Cancer / active treatment", "Bone condition",
+          "Anaemia / low iron", "Eating disorder", "Mental-health condition", "Digestive condition", "Other", "None"
+        ]},
+        { id: "q28", num: "Q28.", label: "Have you had an operation, significant injury or hospital treatment during the past 12 months?", type: "radio", required: true, options: ["Yes", "No"] },
+        { id: "q28a", num: "Q28a.", label: "Please provide the date and a brief explanation.", type: "textarea", required: true, conditional: (a) => a.q28 === "Yes", placeholder: "Date and brief explanation..." },
+        { id: "q29", num: "Q29.", label: "Could pregnancy, breastfeeding or trying to conceive be relevant to your care?", type: "radio", required: true, options: ["No", "Pregnant", "Breastfeeding", "Trying to conceive", "Prefer not to answer"] },
+        { id: "q29a", num: "Q29a.", label: "If applicable, what best describes your current menstrual status?", type: "radio", required: true, options: ["Regular menstrual cycles", "Irregular menstrual cycles", "No longer menstruating / postmenopausal", "Not applicable", "Prefer not to say"] },
+        { id: "q30", num: "Q30.", label: "Do you currently take prescription medication?", type: "radio", required: true, options: ["Yes", "No"] },
+        { id: "q30a", num: "Q30a.", label: "Please list your prescription medication.", type: "textarea", required: true, conditional: (a) => a.q30 === "Yes", placeholder: "Medication names and doses..." },
+        { id: "q30b", num: "Q30b.", label: "Are you currently using HRT or any other hormone therapy?", type: "radio", required: true, options: ["Yes", "No", "Prefer not to say"] },
+        { id: "q30c", num: "Q30c.", label: "Please provide the name, dose, timing and route if known.", type: "textarea", required: true, conditional: (a) => a.q30b === "Yes", placeholder: "For example: product name, dose, tablet/patch/gel, and when you take or use it" },
+        { id: "q31", num: "Q31.", label: "Do you currently take vitamins, minerals, herbs or other supplements?", type: "radio", required: true, options: ["Yes", "No"] },
+        { id: "q31a", num: "Q31a.", label: "Please list your supplements.", type: "textarea", required: true, conditional: (a) => a.q31 === "Yes", placeholder: "Supplements and doses..." },
+        { id: "q32", num: "Q32.", label: "When did you last have routine blood tests?", type: "radio", required: true, options: ["Less than 3 months ago", "3–6 months ago", "6–12 months ago", "More than 1 year ago", "Never / unsure"] },
+        { id: "q33", num: "Q33.", label: "Were you informed that any results were abnormal, borderline or required follow-up?", type: "radio", required: true, options: ["Yes", "No", "Unsure"] },
+        { id: "q33a", num: "Q33a.", label: "Please briefly tell us what you were told.", type: "textarea", required: false, conditional: (a) => a.q33 === "Yes", placeholder: "Optional details..." },
+        { id: "q34", num: "Q34.", label: "Are you currently experiencing symptoms or health concerns requiring urgent medical attention?", type: "radio", required: true, options: ["No", "Yes", "Unsure"] },
+        { id: "q_upload", num: "Upload", label: "Optional upload — Recent Test Results", type: "file", required: false, helper: "Accepts .pdf files, 10 MB limit." }
+      ],
+
+      sec_nutrition: [
+        { id: "q35", num: "Q35.", label: "Do you have any medically diagnosed food allergies?", type: "radio", required: true, options: ["Yes", "No"] },
+        { id: "q35a", num: "Q35a.", label: "Please list the allergen(s) and type of reaction.", type: "textarea", required: true, conditional: (a) => a.q35 === "Yes", placeholder: "Allergens and reactions..." },
+        { id: "q36", num: "Q36.", label: "Do you have any diagnosed food intolerances?", type: "radio", required: true, options: ["Yes", "No"] },
+        { id: "q36a", num: "Q36a.", label: "Please provide details.", type: "textarea", required: true, conditional: (a) => a.q36 === "Yes", placeholder: "Intolerance details..." },
+        { id: "q37", num: "Q37.", label: "Do you follow or need to follow a particular dietary pattern?", type: "checkboxes", required: true, options: [
+          "No particular dietary pattern", "Mediterranean-style", "Low-carbohydrate", "Ketogenic",
+          "Vegetarian", "Vegan", "Pescatarian", "Gluten-free", "Dairy-free", "Halal", "Kosher", "Other"
+        ]},
+        { id: "q38", num: "Q38.", label: "Are there any other foods you avoid, strongly dislike or do not want included in your recommendations?", type: "radio", required: true, options: ["Yes", "No"] },
+        { id: "q38a", num: "Q38a.", label: "Please list them.", type: "textarea", required: true, conditional: (a) => a.q38 === "Yes", placeholder: "Foods to exclude..." },
+        { id: "q39", num: "Q39.", label: "How many main meals do you usually eat each day?", type: "radio", required: true, options: ["1", "2", "3", "More than 3", "Varies"] },
+        { id: "q40", num: "Q40.", label: "How often do you include a source of protein with your main meals?", type: "radio", required: true, options: ["Every main meal", "Most main meals", "About once per day", "Less than once per day", "Unsure"] },
+        { id: "q41", num: "Q41.", label: "How many portions of vegetables and fruit do you usually eat each day?", type: "radio", required: true, options: ["0–1", "2–3", "4–5", "6+", "Unsure"] },
+        { id: "q41a", num: "Q41a.", label: "How often do you include foods rich in soluble fibre in your diet?", type: "radio", required: true, helper: "For example: oats, barley, beans or lentils, chia or ground flaxseed, apples and pears. Choose the option that best reflects a typical week.", options: ["Every day", "4–6 days per week", "1–3 days per week", "Rarely or never", "Not sure"] },
+        { id: "q42", num: "Q42.", label: "How often do you consume starchy or carbohydrate-rich foods?", type: "radio", required: true, options: ["With most meals", "Daily", "A few times per week", "Rarely", "I generally avoid them"] },
+        { id: "q43", num: "Q43.", label: "Approximately how much water do you usually drink per day?", type: "radio", required: true, options: ["Less than 1 L", "1–1.5 L", "1.5–2 L", "2–2.5 L", "More than 2.5 L", "Unsure"] },
+        { id: "q44", num: "Q44.", label: "How many caffeinated drinks do you usually consume per day?", type: "radio", required: true, options: ["None", "1", "2", "3", "4+"] },
+        { id: "q45", num: "Q45.", label: "How often do you drink alcohol?", type: "radio", required: true, options: ["Never", "Less than once per week", "1–2 days per week", "3–4 days per week", "5+ days per week"] },
+        { id: "q45a", num: "Q45a.", label: "Do you currently smoke, vape or use nicotine products?", type: "radio", required: true, options: ["No, never", "Not currently, but I have in the past", "Occasionally", "Daily"] },
+        { id: "q45b", num: "Q45b.", label: "Are you regularly exposed to smoke, fumes, solvents or pesticides at home, work or through hobbies?", type: "radio", required: true, options: ["No", "Yes", "Not sure"] }
+      ],
+
+      sec_movement: [
+        { id: "q46", num: "Q46.", label: "On how many days per week are you physically active for at least 30 minutes?", type: "radio", required: true, options: ["0", "1", "2", "3", "4", "5", "6", "7"] },
+        { id: "q47", num: "Q47.", label: "Which forms of movement do you practise regularly?", type: "checkboxes", required: true, options: [
+          "Walking", "Strength/resistance training", "Running/jogging", "Cycling", "Swimming",
+          "Hiking", "Skiing/winter sports", "Pilates", "Yoga", "Racquet sports", "Team sports", "Other", "None"
+        ]},
+        { id: "q47a", num: "Q47a.", label: "How many days per week do you usually do strength or resistance training?", type: "radio", required: true, options: ["0", "1", "2", "3 or more"] },
+        { id: "q48", num: "Q48.", label: "How long does a typical activity or training session last?", type: "radio", required: true, options: ["Less than 30 minutes", "30–45 minutes", "45–60 minutes", "60–90 minutes", "More than 90 minutes", "Varies considerably"] },
+        { id: "q48a", num: "Q48a.", label: "How well do you usually recover from exercise by the following day?", type: "scale", required: true, min: 1, max: 5, minLabel: "Recover poorly", maxLabel: "Recover very well" },
+        { id: "q49", num: "Q49.", label: "Approximately how many hours do you spend sitting on a typical day?", type: "radio", required: true, options: ["Less than 4", "4–6", "6–8", "8–10", "More than 10", "Unsure"] },
+        { id: "q50", num: "Q50.", label: "Do pain, injury or medical restrictions affect your movement?", type: "radio", required: true, options: ["Yes", "No"] },
+        { id: "q50a", num: "Q50a.", label: "Please briefly describe any restrictions or professional guidance you have received.", type: "textarea", required: true, conditional: (a) => a.q50 === "Yes", placeholder: "Describe restrictions or guidance..." },
+        { id: "divider_lifestyle", type: "divider", title: "Your Lifestyle & Bio-Individuality", desc: "These questions help us understand how your daily routine and surroundings may influence your wellbeing. Select the answers that best reflect your experience." },
+        { id: "q50b", num: "Q50b.", label: "How does your work or daily routine influence your everyday wellbeing?", type: "checkboxes", required: true, helper: "Select all that apply.", options: [
+          "Irregular working hours", "High workload or professional demands", "Frequent travel",
+          "Difficulty maintaining regular meals", "Difficulty maintaining consistent sleep routines",
+          "No significant impact", "Other"
+        ]},
+        { id: "q50c", num: "Q50c.", label: "Which aspects of your home or working environment may affect your comfort, sleep or overall wellbeing?", type: "checkboxes", required: true, helper: "Select all that apply.", options: [
+          "Noise or disturbances", "Artificial lighting or limited natural daylight",
+          "Indoor air quality or poor ventilation", "Temperature or humidity",
+          "Dust, mould or other environmental irritants",
+          "Exposure to chemicals, cleaning products or strong fragrances",
+          "None of the above", "Other"
+        ]},
+        { id: "q50d", num: "Q50d.", label: "What role do your relationships and personal support play in your everyday wellbeing?", type: "radio", required: false, helper: "Select the statement that best reflects your experience. This question is optional.", options: [
+          "The people around me positively support my wellbeing",
+          "I would appreciate more practical support with my wellbeing routines",
+          "Family or caring responsibilities sometimes limit time for myself",
+          "I enjoy managing my wellbeing independently",
+          "No significant influence on my current wellbeing",
+          "Prefer not to answer"
+        ]},
+        { id: "q51", num: "Q51.", label: "How ready do you feel to make changes to support your wellbeing over the next 90 days?", type: "scale", required: true, min: 0, max: 10, minLabel: "", maxLabel: "" },
+        { id: "q52", num: "Q52.", label: "What might make it difficult to follow your recommendations?", type: "checkboxes", required: true, options: [
+          "Work demands", "Travel", "Family responsibilities", "Eating out / social occasions",
+          "Cooking time", "Food preferences", "Budget", "Low energy", "Stress",
+          "Physical or medical limitations", "No expected difficulty", "Other"
+        ]},
+        { id: "q53", num: "Q53.", label: "Is there anything else you would like your practitioner to know before your assessment?", type: "textarea", required: false, placeholder: "Share any additional context or notes for Jelena..." },
+        { id: "divider_ack", type: "divider", title: "FINAL ACKNOWLEDGEMENTS", desc: "Please review and confirm the acknowledgements below before submitting." },
+        { id: "ack1", num: "", label: "Acknowledgement 1", type: "single_check", required: false, checkText: "I understand that THE METHOD™ provides wellness, nutrition and lifestyle education and does not diagnose medical conditions or replace medical advice, treatment or care from a qualified healthcare professional." },
+        { id: "ack2", num: "", label: "Acknowledgement 2", type: "single_check", required: false, checkText: "I understand that recommendations will be personalised using the information I provide and that I should inform my practitioner of relevant allergies, intolerances, medical conditions, medications or changes to my health." }
+      ]
+    };
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    const STORAGE_KEY = "the_method_3d_questionnaire_v1";
+    let state = {
+      stepIndex: 0,
+      previewMode: false,
+      theme: "ivory",
+      style: "sanctuary",
+      answers: {}
+    };
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && typeof parsed === "object") {
+          state.answers = parsed.answers || {};
+          if (typeof parsed.stepIndex === "number" && parsed.stepIndex >= 0 && parsed.stepIndex < JOURNEY_STEPS.length) {
+            state.stepIndex = parsed.stepIndex;
+          }
+          if (parsed.theme === "evening" || parsed.theme === "ivory") {
+            state.theme = parsed.theme;
+          }
+          if (["sanctuary", "silk", "botanical", "celestial", "sdrive", "epigenetic", "spectrum"].includes(parsed.style)) {
+            state.style = parsed.style;
+          }
+        }
+      }
+    } catch (_) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          stepIndex: state.stepIndex,
+          theme: state.theme,
+          style: state.style,
+          answers: state.answers
+        }));
+      } catch (_) {}
+    }
+
+    // =========================================================================
+    // 3. THREE.JS 3D SANCTUARY WORLD
+    // =========================================================================
+    const canvas = document.getElementById("bg-canvas");
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0xF3ECE0, 0.038);
+
+    const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(0, 1.4, 9.2);
+
+    // Lighting
+    const ambientLight = new THREE.AmbientLight(0xFFF8EE, 0.85);
+    scene.add(ambientLight);
+
+    const keyLight = new THREE.DirectionalLight(0xFFE7C7, 1.15);
+    keyLight.position.set(5, 8, 6);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.PointLight(0x9E4A36, 1.4, 22);
+    rimLight.position.set(-4, -1, 4);
+    scene.add(rimLight);
+
+    // Central Bio-Individuality Sculpture
+    const sculptureGroup = new THREE.Group();
+    sculptureGroup.position.set(0, 0.3, 0);
+    scene.add(sculptureGroup);
+
+    // Inner organic sphere
+    const coreGeo = new THREE.IcosahedronGeometry(1.45, 4);
+    const coreOrigPos = coreGeo.attributes.position.array.slice();
+    const coreMat = new THREE.MeshPhysicalMaterial({
+      color: 0x9E4A36,
+      roughness: 0.28,
+      metalness: 0.15,
+      clearcoat: 0.65,
+      transparent: true,
+      opacity: 0.22
+    });
+    const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+    sculptureGroup.add(coreMesh);
+
+    // Outer crystalline lattice
+    const wireGeo = new THREE.IcosahedronGeometry(1.62, 2);
+    const wireMat = new THREE.MeshBasicMaterial({
+      color: 0xC5A059,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.26
+    });
+    const wireMesh = new THREE.Mesh(wireGeo, wireMat);
+    sculptureGroup.add(wireMesh);
+
+    // Three orbital wellness rings
+    const rings = [];
+    const ringConfigs = [
+      { r: 2.35, tube: 0.014, rx: 1.15, ry: 0.35, color: 0xC5A059 },
+      { r: 2.85, tube: 0.011, rx: -0.85, ry: 0.65, color: 0x9E4A36 },
+      { r: 3.35, tube: 0.009, rx: 0.45, ry: -1.1, color: 0x6F867D }
+    ];
+    ringConfigs.forEach(cfg => {
+      const rGeo = new THREE.TorusGeometry(cfg.r, cfg.tube, 16, 120);
+      const rMat = new THREE.MeshBasicMaterial({ color: cfg.color, transparent: true, opacity: 0.35 });
+      const rMesh = new THREE.Mesh(rGeo, rMat);
+      rMesh.rotation.set(cfg.rx, cfg.ry, 0);
+      sculptureGroup.add(rMesh);
+      rings.push(rMesh);
+    });
+
+    // Procedural Swiss Alpine Mountain Ridges in background
+    function createAlpineRidge(zPos, colorHex, opacity, amp, seed) {
+      const geo = new THREE.PlaneGeometry(46, 16, 64, 20);
+      geo.rotateX(-Math.PI / 2.2);
+      const pos = geo.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        const x = pos.getX(i);
+        const y = pos.getY(i);
+        const wave = Math.sin(x * 0.22 + seed) * Math.cos(y * 0.25 + seed) * amp
+                   + Math.sin(x * 0.55 - seed) * (amp * 0.38);
+        pos.setZ(i, pos.getZ(i) + Math.abs(wave));
+      }
+      geo.computeVertexNormals();
+      const mat = new THREE.MeshStandardMaterial({
+        color: colorHex,
+        wireframe: true,
+        transparent: true,
+        opacity
+      });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.set(0, -3.6, zPos);
+      scene.add(mesh);
+      return mesh;
+    }
+
+    const ridgeNear = createAlpineRidge(-7, 0xB68F4C, 0.14, 2.2, 1.3);
+    const ridgeFar = createAlpineRidge(-13, 0x9E4A36, 0.10, 3.4, 3.7);
+
+    // Group 1 wrapper (Alpine Sanctuary — current)
+    const sanctuaryGroup = new THREE.Group();
+    scene.remove(sculptureGroup, ridgeNear, ridgeFar);
+    sanctuaryGroup.add(sculptureGroup, ridgeNear, ridgeFar);
+    scene.add(sanctuaryGroup);
+
+    // Group 2: Liquid Silk & Aura (iridescent flowing wave + floating dew pearls)
+    const silkGroup = new THREE.Group();
+    const silkGeo = new THREE.PlaneGeometry(24, 14, 48, 32);
+    silkGeo.rotateX(-Math.PI / 2.4);
+    const silkOrigPos = silkGeo.attributes.position.array.slice();
+    const silkMat = new THREE.MeshPhysicalMaterial({
+      color: 0xD48A90,
+      roughness: 0.18,
+      metalness: 0.1,
+      clearcoat: 0.9,
+      transparent: true,
+      opacity: 0.34,
+      side: THREE.DoubleSide
+    });
+    const silkMesh = new THREE.Mesh(silkGeo, silkMat);
+    silkMesh.position.set(0, -1.2, -1.5);
+    silkGroup.add(silkMesh);
+
+    const silkWireMat = new THREE.MeshBasicMaterial({ color: 0xCFA082, wireframe: true, transparent: true, opacity: 0.14 });
+    const silkWire = new THREE.Mesh(silkGeo, silkWireMat);
+    silkWire.position.copy(silkMesh.position);
+    silkGroup.add(silkWire);
+
+    const silkPearls = [];
+    for (let i = 0; i < 16; i++) {
+      const p = new THREE.Mesh(
+        new THREE.SphereGeometry(0.14 + Math.random() * 0.24, 24, 24),
+        new THREE.MeshPhysicalMaterial({ color: i % 2 === 0 ? 0xF7D9D7 : 0xE8C3A9, roughness: 0.1, clearcoat: 1.0, transparent: true, opacity: 0.55 })
+      );
+      p.position.set((Math.random() - 0.5) * 11, (Math.random() - 0.5) * 6, (Math.random() - 0.5) * 6 - 1);
+      p.userData = { speed: 0.2 + Math.random() * 0.35, offset: Math.random() * 6.28 };
+      silkGroup.add(p);
+      silkPearls.push(p);
+    }
+    scene.add(silkGroup);
+
+    // Group 3: Botanical Atelier (epigenetic double-helix spire + misty rings)
+    const botanicalGroup = new THREE.Group();
+    const helixGroup = new THREE.Group();
+    const rungCount = 26;
+    for (let i = 0; i < rungCount; i++) {
+      const y = (i - rungCount / 2) * 0.32;
+      const angle = i * 0.42;
+      const r = 1.45;
+      const x1 = Math.cos(angle) * r, z1 = Math.sin(angle) * r;
+      const x2 = Math.cos(angle + Math.PI) * r, z2 = Math.sin(angle + Math.PI) * r;
+
+      const n1 = new THREE.Mesh(new THREE.SphereGeometry(0.09, 14, 14), new THREE.MeshStandardMaterial({ color: 0x4E6B58, roughness: 0.3, transparent: true, opacity: 0.65 }));
+      n1.position.set(x1, y, z1);
+      const n2 = new THREE.Mesh(new THREE.SphereGeometry(0.09, 14, 14), new THREE.MeshStandardMaterial({ color: 0xA98650, roughness: 0.3, transparent: true, opacity: 0.65 }));
+      n2.position.set(x2, y, z2);
+      helixGroup.add(n1, n2);
+
+      const lineGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x1, y, z1), new THREE.Vector3(x2, y, z2)]);
+      const lineMat = new THREE.LineBasicMaterial({ color: 0x7EB08E, transparent: true, opacity: 0.32 });
+      helixGroup.add(new THREE.Line(lineGeo, lineMat));
+    }
+    helixGroup.rotation.z = 0.22;
+    botanicalGroup.add(helixGroup);
+    scene.add(botanicalGroup);
+
+    // Group 4: Celestial Gstaad (precision astrolabe gyroscope + crystal octahedron)
+    const celestialGroup = new THREE.Group();
+    const astroCore = new THREE.Mesh(
+      new THREE.OctahedronGeometry(1.1, 0),
+      new THREE.MeshBasicMaterial({ color: 0xD8B872, wireframe: true, transparent: true, opacity: 0.48 })
+    );
+    celestialGroup.add(astroCore);
+    const astroRings = [];
+    [1.8, 2.35, 2.95, 3.6, 4.3].forEach((rad, idx) => {
+      const rMesh = new THREE.Mesh(
+        new THREE.TorusGeometry(rad, 0.012, 16, 120),
+        new THREE.MeshBasicMaterial({ color: idx % 2 === 0 ? 0xD8B872 : 0x9A7B3E, transparent: true, opacity: 0.38 })
+      );
+      rMesh.rotation.set(idx * 0.55, idx * 0.35, 0);
+      celestialGroup.add(rMesh);
+      astroRings.push(rMesh);
+    });
+    scene.add(celestialGroup);
+
+    // =========================================================================
+    // Group 5: S-Drive Bio-Resonance (Hair Bulb Filament + Tesla Coil + 96 Bio-Nodes)
+    // =========================================================================
+    const sdriveGroup = new THREE.Group();
+
+    // Central Hair-Bulb Bio-Filament
+    const filamentGeo = new THREE.CylinderGeometry(0.035, 0.09, 3.6, 20);
+    const filamentMat = new THREE.MeshBasicMaterial({ color: 0xE6B973, transparent: true, opacity: 0.75 });
+    const filamentMesh = new THREE.Mesh(filamentGeo, filamentMat);
+    sdriveGroup.add(filamentMesh);
+
+    const bulbMesh = new THREE.Mesh(
+      new THREE.SphereGeometry(0.28, 28, 28),
+      new THREE.MeshPhysicalMaterial({ color: 0xD99564, roughness: 0.15, clearcoat: 1.0, transparent: true, opacity: 0.85 })
+    );
+    bulbMesh.position.y = -1.75;
+    sdriveGroup.add(bulbMesh);
+
+    // Copper Toroidal Tesla Winding
+    const teslaCoil = new THREE.Mesh(
+      new THREE.TorusKnotGeometry(1.42, 0.026, 220, 18, 3, 7),
+      new THREE.MeshStandardMaterial({ color: 0xB87A4B, metalness: 0.65, roughness: 0.25, transparent: true, opacity: 0.48 })
+    );
+    sdriveGroup.add(teslaCoil);
+
+    // 3 Harmonic Standing-Wave Resonance Rings
+    const harmonicWaves = [];
+    [
+      { baseR: 2.05, harmonics: 6, color: 0x4E9A76, tiltX: 1.12, tiltY: 0.2 },
+      { baseR: 2.55, harmonics: 8, color: 0xD4A253, tiltX: -0.95, tiltY: 0.45 },
+      { baseR: 3.05, harmonics: 10, color: 0xC96850, tiltX: 0.55, tiltY: -0.85 }
+    ].forEach(cfg => {
+      const segs = 180;
+      const pts = new Float32Array((segs + 1) * 3);
+      const wGeo = new THREE.BufferGeometry();
+      wGeo.setAttribute("position", new THREE.BufferAttribute(pts, 3));
+      const wMat = new THREE.LineBasicMaterial({ color: cfg.color, transparent: true, opacity: 0.62 });
+      const wLine = new THREE.Line(wGeo, wMat);
+      wLine.rotation.set(cfg.tiltX, cfg.tiltY, 0);
+      wLine.userData = cfg;
+      sdriveGroup.add(wLine);
+      harmonicWaves.push(wLine);
+    });
+
+    // 96 Orbiting Bio-Indicator Nodes (Fibonacci Sphere Shell)
+    const sdriveNodes = [];
+    const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+    const nodeGeo = new THREE.SphereGeometry(0.058, 12, 12);
+    for (let i = 0; i < 96; i++) {
+      const y = 1 - (i / 95) * 2;
+      const rad = Math.sqrt(1 - y * y);
+      const theta = goldenAngle * i;
+      const shellR = 3.45 + (i % 3) * 0.22;
+      const nMat = new THREE.MeshBasicMaterial({ color: 0x8FA39B, transparent: true, opacity: 0.32 });
+      const nMesh = new THREE.Mesh(nodeGeo, nMat);
+      nMesh.position.set(Math.cos(theta) * rad * shellR, y * shellR * 0.82, Math.sin(theta) * rad * shellR);
+      nMesh.userData = { basePos: nMesh.position.clone(), idx: i };
+      sdriveGroup.add(nMesh);
+      sdriveNodes.push(nMesh);
+    }
+    scene.add(sdriveGroup);
+
+    // =========================================================================
+    // Group 6: Lipton Epigenetic Cell (GLSL Fresnel Lipid Bilayer + Signal Streams)
+    // =========================================================================
+    const epigeneticGroup = new THREE.Group();
+
+    const cellShaderMat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+      uniforms: {
+        uTime: { value: 0 },
+        uPulse: { value: 0 },
+        uColorRim: { value: new THREE.Color(0x5B93B8) },
+        uColorCore: { value: new THREE.Color(0xD8B474) }
+      },
+      vertexShader: `
+        uniform float uTime;
+        uniform float uPulse;
+        varying vec3 vNormal;
+        varying vec3 vViewPos;
+        void main() {
+          vec3 p = position;
+          float wave = sin(p.x * 2.4 + uTime * 1.1) * cos(p.y * 2.2 - uTime * 0.8) * sin(p.z * 2.0 + uTime * 0.9);
+          p += normal * wave * (0.09 + uPulse * 0.14);
+          vec4 mvPosition = modelViewMatrix * vec4(p, 1.0);
+          vViewPos = -mvPosition.xyz;
+          vNormal = normalize(normalMatrix * normal);
+          gl_Position = projectionMatrix * mvPosition;
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uColorRim;
+        uniform vec3 uColorCore;
+        uniform float uPulse;
+        varying vec3 vNormal;
+        varying vec3 vViewPos;
+        void main() {
+          vec3 viewDir = normalize(vViewPos);
+          float fresnel = pow(1.0 - abs(dot(normalize(vNormal), viewDir)), 2.2);
+          vec3 col = mix(uColorCore, uColorRim, fresnel);
+          float alpha = clamp(fresnel * 0.72 + 0.06 + uPulse * 0.12, 0.0, 0.82);
+          gl_FragColor = vec4(col, alpha);
+        }
+      `
+    });
+
+    const cellMembrane = new THREE.Mesh(new THREE.SphereGeometry(2.05, 64, 64), cellShaderMat);
+    epigeneticGroup.add(cellMembrane);
+
+    // Inner 90-Day Chromatin Nucleus
+    const nucleusMesh = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(0.68, 3),
+      new THREE.MeshPhysicalMaterial({ color: 0xD8B474, roughness: 0.2, clearcoat: 0.9, wireframe: true, transparent: true, opacity: 0.45 })
+    );
+    epigeneticGroup.add(nucleusMesh);
+
+    // 6 Environmental Signal Pathways + Travelling Signal Photons
+    const signalPhotons = [];
+    for (let s = 0; s < 6; s++) {
+      const ang = (s / 6) * Math.PI * 2;
+      const outerPt = new THREE.Vector3(Math.cos(ang) * 5.2, Math.sin(ang * 2) * 1.8, Math.sin(ang) * 4.2 - 1.0);
+      const midPt = new THREE.Vector3(Math.cos(ang + 0.4) * 3.3, Math.cos(ang) * 1.1, Math.sin(ang + 0.4) * 3.0);
+      const receptorPt = new THREE.Vector3(Math.cos(ang) * 2.05, Math.sin(ang * 1.5) * 0.65, Math.sin(ang) * 2.05).normalize().multiplyScalar(2.05);
+
+      const curve = new THREE.CatmullRomCurve3([outerPt, midPt, receptorPt]);
+      const cGeo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(50));
+      const cMat = new THREE.LineBasicMaterial({ color: s % 2 === 0 ? 0x6AA2C8 : 0xD8B474, transparent: true, opacity: 0.34 });
+      epigeneticGroup.add(new THREE.Line(cGeo, cMat));
+
+      // Receptor gate on cell membrane
+      const gate = new THREE.Mesh(
+        new THREE.TorusGeometry(0.12, 0.025, 12, 24),
+        new THREE.MeshBasicMaterial({ color: 0xD8B474, transparent: true, opacity: 0.72 })
+      );
+      gate.position.copy(receptorPt);
+      gate.lookAt(0, 0, 0);
+      epigeneticGroup.add(gate);
+
+      // Signal messenger photon
+      const photon = new THREE.Mesh(
+        new THREE.SphereGeometry(0.085, 14, 14),
+        new THREE.MeshBasicMaterial({ color: 0xFFF3D6, transparent: true, opacity: 0.9 })
+      );
+      photon.userData = { curve, speed: 0.22 + s * 0.03, offset: s * 0.17 };
+      epigeneticGroup.add(photon);
+      signalPhotons.push(photon);
+    }
+    scene.add(epigeneticGroup);
+
+    // =========================================================================
+    // Group 7: 96-Marker Spectral Topography (10 EpixLife Report Chapters)
+    // =========================================================================
+    const spectrumGroup = new THREE.Group();
+    const spectralRibbons = [];
+    const ribbonCount = 10;
+    const markersPerRibbon = 96;
+    for (let r = 0; r < ribbonCount; r++) {
+      const z = (r - (ribbonCount - 1) / 2) * 0.78 - 0.8;
+      const pts = new Float32Array(markersPerRibbon * 3);
+      const rGeo = new THREE.BufferGeometry();
+      rGeo.setAttribute("position", new THREE.BufferAttribute(pts, 3));
+      const rMat = new THREE.LineBasicMaterial({
+        color: r % 3 === 0 ? 0xC96850 : (r % 3 === 1 ? 0x4E9A76 : 0xD4A253),
+        transparent: true,
+        opacity: 0.52
+      });
+      const line = new THREE.Line(rGeo, rMat);
+      line.position.set(0, -1.35, z);
+      line.userData = { rowIndex: r, baseColor: rMat.color.clone() };
+      spectrumGroup.add(line);
+      spectralRibbons.push(line);
+    }
+
+    // Scanning Calibration Plane
+    const scanBeam = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.08, 5.5),
+      new THREE.MeshBasicMaterial({ color: 0xD4A253, transparent: true, opacity: 0.35, side: THREE.DoubleSide })
+    );
+    scanBeam.rotation.y = Math.PI / 2;
+    spectrumGroup.add(scanBeam);
+    scene.add(spectrumGroup);
+
+    // Track calibrated bio-indicator count (0..96) for 3D reactivity
+    let calibratedCount = 0;
+    let activeChapterIndices = [0, 1];
+
+    // Floating Golden / Alpine Dust Motes
+    const particleCount = 340;
+    const pGeo = new THREE.BufferGeometry();
+    const pPos = new Float32Array(particleCount * 3);
+    for (let i = 0; i < particleCount; i++) {
+      pPos[i * 3] = (Math.random() - 0.5) * 24;
+      pPos[i * 3 + 1] = (Math.random() - 0.5) * 14;
+      pPos[i * 3 + 2] = (Math.random() - 0.5) * 18 - 2;
+    }
+    pGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3));
+    const pMat = new THREE.PointsMaterial({
+      color: 0xC5A059,
+      size: 0.055,
+      transparent: true,
+      opacity: 0.55
+    });
+    const particles = new THREE.Points(pGeo, pMat);
+    scene.add(particles);
+
+    // Pointer parallax, Pure 3D Orbit & pulse
+    let pointerX = 0, pointerY = 0, pulseIntensity = 0;
+    let isPure3D = false, isDragging3D = false, lastDragX = 0, lastDragY = 0;
+    let orbitYaw = 0, orbitPitch = 0.15, orbitDist = 8.4;
+
+    window.addEventListener("mousemove", (e) => {
+      pointerX = (e.clientX / window.innerWidth - 0.5) * 2;
+      pointerY = (e.clientY / window.innerHeight - 0.5) * 2;
+      if (isPure3D && isDragging3D) {
+        orbitYaw -= (e.clientX - lastDragX) * 0.007;
+        orbitPitch = Math.max(-1.1, Math.min(1.1, orbitPitch + (e.clientY - lastDragY) * 0.007));
+        lastDragX = e.clientX;
+        lastDragY = e.clientY;
+      }
+    });
+    canvas.addEventListener("mousedown", (e) => {
+      if (!isPure3D) return;
+      isDragging3D = true;
+      lastDragX = e.clientX;
+      lastDragY = e.clientY;
+    });
+    window.addEventListener("mouseup", () => { isDragging3D = false; });
+    canvas.addEventListener("wheel", (e) => {
+      if (!isPure3D) return;
+      e.preventDefault();
+      orbitDist = Math.max(4.0, Math.min(15.0, orbitDist + e.deltaY * 0.006));
+    }, { passive: false });
+
+    function triggerBioPulse() {
+      pulseIntensity = 1.0;
+      gsap.to({ v: 1 }, {
+        v: 0,
+        duration: 0.9,
+        ease: "power2.out",
+        onUpdate() { pulseIntensity = this.targets()[0].v; }
+      });
+    }
+
+    function updateSceneForStep(step) {
+      const pal = step.palette;
+      const isEvening = state.theme === "evening";
+      const fogColor = isEvening ? 0x0F161C : pal.fog;
+
+      gsap.to(scene.fog.color, {
+        r: ((fogColor >> 16) & 255) / 255,
+        g: ((fogColor >> 8) & 255) / 255,
+        b: (fogColor & 255) / 255,
+        duration: 1.2
+      });
+
+      const cCore = new THREE.Color(pal.core);
+      const cRing = new THREE.Color(pal.ring);
+      gsap.to(coreMat.color, { r: cCore.r, g: cCore.g, b: cCore.b, duration: 1.1 });
+      gsap.to(rimLight.color, { r: cCore.r, g: cCore.g, b: cCore.b, duration: 1.1 });
+      gsap.to(wireMat.color, { r: cRing.r, g: cRing.g, b: cRing.b, duration: 1.1 });
+      gsap.to(rings[0].material.color, { r: cRing.r, g: cRing.g, b: cRing.b, duration: 1.1 });
+
+      gsap.to(camera.position, {
+        x: pal.cam[0],
+        y: pal.cam[1],
+        z: pal.cam[2],
+        duration: 1.35,
+        ease: "power3.inOut"
+      });
+    }
+
+    window.addEventListener("resize", () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+
+      // Organic breathing vertex displacement (Alpine Sanctuary)
+      if (sanctuaryGroup.visible) {
+        const pos = coreGeo.attributes.position;
+        for (let i = 0; i < pos.count; i++) {
+          const ox = coreOrigPos[i * 3];
+          const oy = coreOrigPos[i * 3 + 1];
+          const oz = coreOrigPos[i * 3 + 2];
+          const n = Math.sin(ox * 2.1 + t * 0.9) * Math.cos(oy * 2.1 + t * 0.7) * (0.06 + pulseIntensity * 0.14);
+          const scale = 1 + n;
+          pos.setXYZ(i, ox * scale, oy * scale, oz * scale);
+        }
+        pos.needsUpdate = true;
+
+        sculptureGroup.rotation.y = t * 0.10 + pointerX * 0.18;
+        sculptureGroup.rotation.x = Math.sin(t * 0.25) * 0.06 - pointerY * 0.12;
+        wireMesh.rotation.y = -t * 0.08;
+        rings[0].rotation.z = t * 0.18;
+        rings[1].rotation.z = -t * 0.14;
+        rings[2].rotation.z = t * 0.11;
+      }
+
+      // Liquid Silk wave animation
+      if (silkGroup.visible) {
+        const sPos = silkGeo.attributes.position;
+        for (let i = 0; i < sPos.count; i++) {
+          const ox = silkOrigPos[i * 3];
+          const oy = silkOrigPos[i * 3 + 1];
+          const wave = Math.sin(ox * 0.45 + t * 0.85) * 0.75 + Math.cos(oy * 0.5 + t * 0.65) * 0.55 + pulseIntensity * 0.4;
+          sPos.setZ(i, silkOrigPos[i * 3 + 2] + wave);
+        }
+        sPos.needsUpdate = true;
+        silkPearls.forEach(p => {
+          p.position.y += p.userData.speed * 0.008;
+          p.position.x += Math.sin(t + p.userData.offset) * 0.004;
+          if (p.position.y > 4.2) p.position.y = -3.8;
+        });
+      }
+
+      // Botanical Helix rotation
+      if (botanicalGroup.visible) {
+        helixGroup.rotation.y = t * 0.22 + pointerX * 0.25;
+        helixGroup.position.y = Math.sin(t * 0.5) * 0.25;
+      }
+
+      // Celestial Astrolabe rotation
+      if (celestialGroup.visible) {
+        astroCore.rotation.y = t * 0.24;
+        astroCore.rotation.x = t * 0.14;
+        astroRings.forEach((r, idx) => {
+          r.rotation.x += 0.003 * (idx % 2 === 0 ? 1 : -1);
+          r.rotation.y += 0.004 * (idx % 2 === 0 ? -1 : 1);
+        });
+      }
+
+      // Style 5: S-Drive Bio-Resonance Coil & 96 Nodes
+      if (sdriveGroup.visible) {
+        teslaCoil.rotation.y = t * 0.18;
+        teslaCoil.rotation.z = Math.sin(t * 0.3) * 0.08;
+        bulbMesh.scale.setScalar(1 + Math.sin(t * 2.4) * 0.06 + pulseIntensity * 0.18);
+
+        harmonicWaves.forEach((wLine, wIdx) => {
+          const cfg = wLine.userData;
+          const pos = wLine.geometry.attributes.position;
+          const segs = pos.count - 1;
+          const coherence = 0.07 + (calibratedCount / 96) * 0.08 + pulseIntensity * 0.18;
+          for (let i = 0; i <= segs; i++) {
+            const th = (i / segs) * Math.PI * 2;
+            const r = cfg.baseR + Math.sin(th * cfg.harmonics - t * (2.2 + wIdx * 0.5)) * coherence * Math.cos(th * 2 + t);
+            pos.setXYZ(i, Math.cos(th) * r, Math.sin(th) * r, Math.sin(th * 3 + t) * 0.08);
+          }
+          pos.needsUpdate = true;
+          wLine.rotation.z = t * 0.08 * (wIdx % 2 === 0 ? 1 : -1);
+        });
+
+        sdriveGroup.rotation.y = t * 0.07 + pointerX * 0.15;
+      }
+
+      // Style 6: Lipton Epigenetic Cell Membrane & Signal Messengers
+      if (epigeneticGroup.visible) {
+        cellShaderMat.uniforms.uTime.value = t;
+        cellShaderMat.uniforms.uPulse.value = pulseIntensity;
+        nucleusMesh.rotation.y = -t * 0.25;
+        nucleusMesh.rotation.x = t * 0.16;
+        nucleusMesh.scale.setScalar(1 + (calibratedCount / 96) * 0.22 + pulseIntensity * 0.15);
+
+        signalPhotons.forEach(ph => {
+          const u = (t * ph.userData.speed + ph.userData.offset) % 1;
+          ph.position.copy(ph.userData.curve.getPointAt(u));
+        });
+        epigeneticGroup.rotation.y = pointerX * 0.22 + Math.sin(t * 0.2) * 0.12;
+      }
+
+      // Style 7: 96-Marker Spectral Topography
+      if (spectrumGroup.visible) {
+        spectralRibbons.forEach((line, rIdx) => {
+          const isActiveChap = activeChapterIndices.includes(rIdx);
+          const pos = line.geometry.attributes.position;
+          const amp = (isActiveChap ? 0.68 : 0.28) + pulseIntensity * 0.35;
+          line.material.opacity = isActiveChap ? 0.85 : 0.28;
+          for (let i = 0; i < markersPerRibbon; i++) {
+            const x = (i / (markersPerRibbon - 1) - 0.5) * 16;
+            const env = Math.exp(-Math.pow(x * 0.22, 2));
+            const y = (Math.sin(i * 0.32 + t * 1.4 + rIdx * 0.8) * 0.6 + Math.cos(i * 0.7 - t * 0.9 + rIdx) * 0.4) * amp * env;
+            pos.setXYZ(i, x, Math.abs(y) + (isActiveChap ? 0.18 : 0), 0);
+          }
+          pos.needsUpdate = true;
+        });
+        scanBeam.position.x = Math.sin(t * 0.45) * 6.5;
+        spectrumGroup.rotation.y = pointerX * 0.14;
+      }
+
+      particles.rotation.y = t * 0.025;
+      particles.position.y = Math.sin(t * 0.35) * 0.25;
+
+      if (isPure3D) {
+        camera.position.set(
+          Math.sin(orbitYaw) * Math.cos(orbitPitch) * orbitDist,
+          Math.sin(orbitPitch) * orbitDist + 0.3,
+          Math.cos(orbitYaw) * Math.cos(orbitPitch) * orbitDist
+        );
+        camera.lookAt(0, 0.2, 0);
+      } else {
+        camera.lookAt(pointerX * 0.25, 0.3 - pointerY * 0.18, 0);
+      }
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    // =========================================================================
+    // 4. UI RENDERING & INTERACTION LOGIC
+    // =========================================================================
+    const mainCard = document.getElementById("main-card");
+    const hudStageLabel = document.getElementById("hud-stage-label");
+    const hudSectionLabel = document.getElementById("hud-section-label");
+    const hudStepText = document.getElementById("hud-step-text");
+    const hudPctText = document.getElementById("hud-pct-text");
+    const hudProgressFill = document.getElementById("hud-progress-fill");
+
+    function applyTheme(theme) {
+      state.theme = theme;
+      document.body.setAttribute("data-theme", theme);
+      document.getElementById("theme-label").textContent = theme === "evening" ? "Ivory" : "Evening";
+      const iconEl = document.getElementById("theme-icon");
+      if (iconEl) {
+        iconEl.setAttribute("data-lucide", theme === "evening" ? "sun" : "moon");
+        lucide.createIcons();
+      }
+      updateSceneForStep(JOURNEY_STEPS[state.stepIndex]);
+      saveState();
+    }
+
+    document.getElementById("btn-theme-toggle").addEventListener("click", () => {
+      applyTheme(state.theme === "ivory" ? "evening" : "ivory");
+    });
+
+    const previewBtn = document.getElementById("btn-preview-mode");
+    previewBtn.addEventListener("click", () => {
+      state.previewMode = !state.previewMode;
+      previewBtn.classList.toggle("active", state.previewMode);
+    });
+
+    // Drawer controls
+    const drawer = document.getElementById("section-drawer");
+    const drawerBackdrop = document.getElementById("drawer-backdrop");
+    function setDrawer(open) {
+      drawer.classList.toggle("open", open);
+      drawerBackdrop.classList.toggle("open", open);
+    }
+    document.getElementById("btn-open-drawer").addEventListener("click", () => { renderDrawer(); setDrawer(true); });
+    document.getElementById("btn-close-drawer").addEventListener("click", () => setDrawer(false));
+    drawerBackdrop.addEventListener("click", () => setDrawer(false));
+
+    document.getElementById("btn-reset-all").addEventListener("click", () => {
+      if (confirm("Reset all saved questionnaire answers and return to Stage 1?")) {
+        state.answers = {};
+        state.stepIndex = 0;
+        saveState();
+        setDrawer(false);
+        renderStep();
+      }
+    });
+
+    function renderDrawer() {
+      const list = document.getElementById("drawer-list");
+      list.innerHTML = JOURNEY_STEPS.map((s, idx) => `
+        <button class="drawer-item ${idx === state.stepIndex ? "current" : ""}" data-idx="${idx}">
+          <span>${s.stage} — ${s.title}</span>
+          <i data-lucide="chevron-right" style="width:14px;height:14px;flex-shrink:0;"></i>
+        </button>
+      `).join("");
+      list.querySelectorAll(".drawer-item").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.stepIndex = Number(btn.dataset.idx);
+          saveState();
+          setDrawer(false);
+          renderStep();
+        });
+      });
+      lucide.createIcons();
+    }
+
+    function updateHUD() {
+      const step = JOURNEY_STEPS[state.stepIndex];
+      const pct = Math.round((state.stepIndex / (JOURNEY_STEPS.length - 1)) * 100);
+      hudStageLabel.textContent = step.eyebrow;
+      hudSectionLabel.textContent = step.title;
+      hudStepText.textContent = `Step ${state.stepIndex + 1} of ${JOURNEY_STEPS.length}`;
+      hudPctText.textContent = `${pct}%`;
+      hudProgressFill.style.width = `${pct}%`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function isQuestionVisible(q) {
+      return typeof q.conditional === "function" ? q.conditional(state.answers) : true;
+    }
+
+    function renderQuestionHTML(q) {
+      if (q.type === "divider") {
+        return `
+          <div class="section-header-box" style="margin-top:12px;margin-bottom:4px;">
+            <h2 class="sub-title">${escapeHtml(q.title)}</h2>
+            ${q.desc ? `<p class="section-desc">${escapeHtml(q.desc)}</p>` : ""}
+          </div>
+        `;
+      }
+
+      if (!isQuestionVisible(q)) return "";
+
+      const val = state.answers[q.id];
+      const condClass = q.conditional ? "conditional-block" : "";
+      const reqMark = q.required ? `<span class="q-req">*</span>` : "";
+      const helperHTML = q.helper ? `<div class="q-helper">${escapeHtml(q.helper)}</div>` : "";
+      let inputHTML = "";
+
+      if (q.type === "text" || q.type === "email" || q.type === "tel" || q.type === "number") {
+        inputHTML = `<input class="text-input" type="${q.type}" data-qid="${q.id}" value="${escapeHtml(val || "")}" placeholder="${escapeHtml(q.placeholder || "")}" />`;
+      } else if (q.type === "textarea") {
+        inputHTML = `<textarea class="textarea-input" data-qid="${q.id}" placeholder="${escapeHtml(q.placeholder || "")}">${escapeHtml(val || "")}</textarea>`;
+      } else if (q.type === "radio") {
+        const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        const singleCol = q.options.length <= 4 ? "single-col" : "";
+        inputHTML = `<div class="options-grid ${singleCol}">
+          ${q.options.map((opt, idx) => {
+            const sel = val === opt ? "selected" : "";
+            return `
+              <div class="choice-card ${sel}" data-type="radio" data-qid="${q.id}" data-val="${escapeHtml(opt)}">
+                <span class="choice-badge">${letters[idx] || "•"}</span>
+                <span>${escapeHtml(opt)}</span>
+              </div>
+            `;
+          }).join("")}
+        </div>`;
+      } else if (q.type === "checkboxes") {
+        const arr = Array.isArray(val) ? val : [];
+        inputHTML = `<div class="options-grid">
+          ${q.options.map(opt => {
+            const sel = arr.includes(opt) ? "selected" : "";
+            return `
+              <div class="choice-card ${sel}" data-type="checkbox" data-qid="${q.id}" data-val="${escapeHtml(opt)}">
+                <span class="choice-badge">${sel ? "✓" : ""}</span>
+                <span>${escapeHtml(opt)}</span>
+              </div>
+            `;
+          }).join("")}
+        </div>`;
+      } else if (q.type === "single_check") {
+        const checked = val === true ? "selected" : "";
+        inputHTML = `
+          <div class="choice-card ${checked}" data-type="single_check" data-qid="${q.id}" style="margin-top:6px;">
+            <span class="choice-badge">${checked ? "✓" : ""}</span>
+            <span>${escapeHtml(q.checkText)}</span>
+          </div>
+        `;
+      } else if (q.type === "scale") {
+        const nums = [];
+        for (let n = q.min; n <= q.max; n++) nums.push(n);
+        inputHTML = `
+          <div class="scale-wrap">
+            <div class="scale-buttons">
+              ${nums.map(n => `
+                <button type="button" class="scale-btn ${val === n ? "selected" : ""}" data-type="scale" data-qid="${q.id}" data-val="${n}">${n}</button>
+              `).join("")}
+            </div>
+            ${(q.minLabel || q.maxLabel) ? `
+              <div class="scale-labels">
+                <span>${escapeHtml(q.minLabel)}</span>
+                <span>${escapeHtml(q.maxLabel)}</span>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      } else if (q.type === "matrix") {
+        const mVal = val && typeof val === "object" ? val : {};
+        inputHTML = `
+          <div class="matrix-scroll">
+            <table class="matrix-table">
+              <thead>
+                <tr>
+                  <th></th>
+                  ${q.columns.map(c => `<th>${escapeHtml(c)}</th>`).join("")}
+                </tr>
+              </thead>
+              <tbody>
+                ${q.rows.map(row => `
+                  <tr>
+                    <td>${escapeHtml(row)}</td>
+                    ${q.columns.map((col, cIdx) => {
+                      const colNum = cIdx + 1;
+                      const sel = mVal[row] === colNum ? "selected" : "";
+                      return `<td><button type="button" class="matrix-dot ${sel}" data-type="matrix" data-qid="${q.id}" data-row="${escapeHtml(row)}" data-col="${colNum}" aria-label="${escapeHtml(row)} ${colNum}"></button></td>`;
+                    }).join("")}
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (q.type === "file") {
+        const fileName = val && val.name ? val.name : "";
+        inputHTML = `
+          <label class="upload-zone" style="display:block;">
+            <input type="file" accept=".pdf,application/pdf" data-type="file" data-qid="${q.id}" style="display:none;" />
+            <i data-lucide="upload-cloud" style="width:24px;height:24px;color:var(--accent);margin-bottom:6px;"></i>
+            <div style="font-size:13.5px;font-weight:600;color:var(--text-primary);">
+              ${fileName ? `Selected: ${escapeHtml(fileName)}` : "Click to choose a PDF file or drag here"}
+            </div>
+            <div style="font-size:11.5px;color:var(--text-muted);margin-top:3px;">PDF up to 10 MB</div>
+          </label>
+        `;
+      }
+
+      return `
+        <div class="q-block ${condClass}" id="block-${q.id}">
+          <label class="q-label">${q.num ? `<span style="color:var(--accent);margin-right:4px;">${escapeHtml(q.num)}</span>` : ""}${escapeHtml(q.label)}${reqMark}</label>
+          ${helperHTML}
+          ${inputHTML}
+          <div class="q-error-msg">Please complete this required question to continue.</div>
+        </div>
+      `;
+    }
+
+    function attachQuestionListeners(stepId) {
+      // Text / Textarea
+      mainCard.querySelectorAll("input.text-input, textarea.textarea-input").forEach(el => {
+        el.addEventListener("input", () => {
+          state.answers[el.dataset.qid] = el.value;
+          document.getElementById(`block-${el.dataset.qid}`)?.classList.remove("has-error");
+          saveState();
+          updateBioTelemetry();
+        });
+      });
+
+      // Radio
+      mainCard.querySelectorAll("[data-type='radio']").forEach(card => {
+        card.addEventListener("click", () => {
+          state.answers[card.dataset.qid] = card.dataset.val;
+          saveState();
+          triggerBioPulse();
+          // Re-render current section so conditional questions appear/disappear smoothly
+          renderQuestionsContainer(stepId);
+        });
+      });
+
+      // Checkboxes
+      mainCard.querySelectorAll("[data-type='checkbox']").forEach(card => {
+        card.addEventListener("click", () => {
+          const qid = card.dataset.qid;
+          const v = card.dataset.val;
+          const arr = Array.isArray(state.answers[qid]) ? [...state.answers[qid]] : [];
+          const idx = arr.indexOf(v);
+          if (idx >= 0) arr.splice(idx, 1); else arr.push(v);
+          state.answers[qid] = arr;
+          saveState();
+          triggerBioPulse();
+          renderQuestionsContainer(stepId);
+        });
+      });
+
+      // Single acknowledgement checkbox
+      mainCard.querySelectorAll("[data-type='single_check']").forEach(card => {
+        card.addEventListener("click", () => {
+          const qid = card.dataset.qid;
+          state.answers[qid] = !state.answers[qid];
+          saveState();
+          triggerBioPulse();
+          renderQuestionsContainer(stepId);
+        });
+      });
+
+      // Scale
+      mainCard.querySelectorAll("[data-type='scale']").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.answers[btn.dataset.qid] = Number(btn.dataset.val);
+          saveState();
+          triggerBioPulse();
+          renderQuestionsContainer(stepId);
+        });
+      });
+
+      // Matrix
+      mainCard.querySelectorAll("[data-type='matrix']").forEach(dot => {
+        dot.addEventListener("click", () => {
+          const qid = dot.dataset.qid;
+          const row = dot.dataset.row;
+          const col = Number(dot.dataset.col);
+          if (!state.answers[qid] || typeof state.answers[qid] !== "object") state.answers[qid] = {};
+          state.answers[qid][row] = col;
+          saveState();
+          triggerBioPulse();
+          renderQuestionsContainer(stepId);
+        });
+      });
+
+      // File Upload
+      mainCard.querySelectorAll("[data-type='file']").forEach(inp => {
+        inp.addEventListener("change", () => {
+          const file = inp.files && inp.files[0];
+          if (file) {
+            state.answers[inp.dataset.qid] = { name: file.name, size: file.size };
+            saveState();
+            renderQuestionsContainer(stepId);
+          }
+        });
+      });
+    }
+
+    function renderQuestionsContainer(stepId) {
+      const container = document.getElementById("q-container");
+      if (!container) return;
+      const qs = QUESTIONS_BY_STEP[stepId] || [];
+      container.innerHTML = qs.map(renderQuestionHTML).join("");
+      attachQuestionListeners(stepId);
+      updateBioTelemetry();
+      lucide.createIcons();
+    }
+
+    function validateStep(stepId) {
+      if (state.previewMode) return true;
+      const qs = QUESTIONS_BY_STEP[stepId] || [];
+      let firstInvalid = null;
+
+      for (const q of qs) {
+        if (!q.required || !isQuestionVisible(q)) continue;
+        const val = state.answers[q.id];
+        let valid = true;
+
+        if (q.type === "text" || q.type === "email" || q.type === "tel" || q.type === "number" || q.type === "textarea") {
+          valid = typeof val === "string" && val.trim().length > 0;
+        } else if (q.type === "radio") {
+          valid = typeof val === "string" && val.length > 0;
+        } else if (q.type === "checkboxes") {
+          valid = Array.isArray(val) && val.length > 0;
+        } else if (q.type === "scale") {
+          valid = typeof val === "number";
+        } else if (q.type === "matrix") {
+          valid = val && typeof val === "object" && q.rows.every(r => typeof val[r] === "number");
+        }
+
+        const block = document.getElementById(`block-${q.id}`);
+        if (block) block.classList.toggle("has-error", !valid);
+        if (!valid && !firstInvalid) firstInvalid = block;
+      }
+
+      if (firstInvalid) {
+        firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
+        return false;
+      }
+      return true;
+    }
+
+    // Scientific & Clinical-Spa Context per Step
+    const SCIENCE_CONTEXT_BY_STEP = {
+      stage1_bellevue: {
+        tag: "STAGE 01 · DIGITAL WELLNESS CONCIERGE",
+        chapters: [0, 9],
+        system: "Stay & Le Grand Spa Alignment",
+        pillar: 1,
+        text: "Your stay dates and treatment preferences allow Jelena to pair Le Grand Spa therapies with your needle-free 4-strand S-Drive hair scan — even during a 2-night Gstaad stay."
+      },
+      stage1_thanks: { tag: "CONCIERGE RECORDED", chapters: [0, 1], system: "Preparing EpixLife Intake", pillar: 1, text: "" },
+      stage2_welcome: { tag: "STAGE 02 · S-DRIVE BIO-RESONANCE PREP", chapters: [0, 1, 2], system: "800+ Markers → 96 Indicators", pillar: 2, text: "" },
+      sec_profile: {
+        tag: "90-DAY CELLULAR RENEWAL WINDOW",
+        chapters: [0, 1],
+        system: "Bio-Individuality & Goals",
+        pillar: 2,
+        text: "While a blood test captures a single-day snapshot, hair bulb resonance reflects ~90 days of nutritional and lifestyle patterns with zero needles — establishing your personal baseline."
+      },
+      sec_baseline: {
+        tag: "HOMEOSTASIS & TRAFFIC-LIGHT TRIAGE",
+        chapters: [4, 7, 9],
+        system: "Autonomic & Energy Baseline",
+        pillar: 2,
+        text: "Your subjective energy, mental clarity, and stress ratings anchor how 800+ digitized Hamburg variables are prioritised into three clear homeostasis tiers."
+      },
+      sec_sleep: {
+        tag: "CIRCADIAN SIGNALLING & RECOVERY",
+        chapters: [7, 9],
+        system: "Circadian & Nervous System",
+        pillar: 2,
+        text: "Sleep architecture governs cellular repair and melatonin signalling — helping Jelena pair your S-Drive recovery indicators with Le Grand Spa restorative care."
+      },
+      sec_digestive: {
+        tag: "MICROBIOME & NUTRIENT BIO-AVAILABILITY",
+        chapters: [2, 5, 6],
+        system: "Gut Barrier & Microbiome",
+        pillar: 2,
+        text: "Cellular nourishment begins with absorption. These responses contextualise amino acid, digestive enzyme, and microbiome indicators for your Optimal Plate™."
+      },
+      sec_medical: {
+        tag: "CLINICAL CONTEXT & SAFETY",
+        chapters: [0, 1, 4],
+        system: "Clinical & Hormonal Context",
+        pillar: 2,
+        text: "Understanding medical history, hormones, supplements, and recent blood tests ensures every nutrition and spa recommendation integrates safely with your care."
+      },
+      sec_nutrition: {
+        tag: "MICRONUTRIENTS, FATTY ACIDS & ANTIOXIDANTS",
+        chapters: [0, 1, 2, 3, 4],
+        system: "Cellular Nourishment & Hydration",
+        pillar: 3,
+        text: "Maps daily hydration, protein, soluble fibre, and environmental exposures directly onto the vitamin, mineral, and essential fatty acid chapters of your 10-chapter report."
+      },
+      sec_movement: {
+        tag: "BEYOND DARWIN · ENVIRONMENTAL EPIGENETICS",
+        chapters: [7, 8, 9],
+        system: "Lifestyle & Epigenetic Signalling",
+        pillar: 3,
+        text: "Inspired by Dr. Bruce Lipton's cellular biology, your movement, daily environment, and stress recovery actively signal your cell membranes — shaping your 90-day take-home plan."
+      },
+      sec_complete: {
+        tag: "STAGE 03 · 90-DAY PERSONAL ROADMAP BRIEF",
+        chapters: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+        system: "96 Indicators Contextualised",
+        pillar: 3,
+        text: ""
+      }
+    };
+
+    function updateBioTelemetry() {
+      const a = state.answers || {};
+      let count = 0;
+      Object.keys(a).forEach(k => {
+        const v = a[k];
+        if (typeof v === "string" && v.trim().length > 0) count++;
+        else if (typeof v === "number") count++;
+        else if (v === true) count++;
+        else if (Array.isArray(v) && v.length > 0) count++;
+        else if (v && typeof v === "object" && !Array.isArray(v)) {
+          count += Object.keys(v).length > 1 ? 3 : 1;
+        }
+      });
+
+      calibratedCount = Math.min(96, Math.round((count / 58) * 96));
+      const badge = document.getElementById("telemetry-count-badge");
+      if (badge) badge.textContent = `${calibratedCount} / 96`;
+
+      const step = JOURNEY_STEPS[state.stepIndex];
+      const ctx = SCIENCE_CONTEXT_BY_STEP[step.id] || SCIENCE_CONTEXT_BY_STEP.stage1_bellevue;
+      activeChapterIndices = ctx.chapters;
+
+      const sysLabel = document.getElementById("telemetry-system-label");
+      if (sysLabel) sysLabel.textContent = ctx.system;
+
+      document.getElementById("pil-1")?.classList.toggle("active", ctx.pillar === 1);
+      document.getElementById("pil-2")?.classList.toggle("active", ctx.pillar === 2);
+      document.getElementById("pil-3")?.classList.toggle("active", ctx.pillar === 3);
+
+      // Update 96 3D S-Drive Bio-Indicator Nodes with Traffic-Light Homeostasis Tiers
+      sdriveNodes.forEach((node, idx) => {
+        if (idx < calibratedCount) {
+          const tierColor = idx % 5 === 0 ? 0xC96850 : (idx % 3 === 0 ? 0xD4A253 : 0x4E9A76);
+          node.material.color.setHex(tierColor);
+          node.material.opacity = 0.88;
+          node.scale.setScalar(1.32);
+        } else {
+          node.material.color.setHex(0x8FA39B);
+          node.material.opacity = 0.26;
+          node.scale.setScalar(1.0);
+        }
+      });
+    }
+
+    // Animate mini bio-harmonic oscilloscope wave in telemetry dock
+    (function animateTelemetryWave() {
+      const fg = document.getElementById("wave-path-fg");
+      if (fg) {
+        const now = performance.now() * 0.003;
+        const amp = 5 + (calibratedCount / 96) * 10;
+        const freq = 0.055 + (calibratedCount / 96) * 0.03;
+        let d = "M 0 21";
+        for (let x = 4; x <= 240; x += 4) {
+          const env = Math.sin((x / 240) * Math.PI);
+          const y = 21 + Math.sin(x * freq - now) * Math.cos(x * 0.02 + now * 0.5) * amp * env;
+          d += ` L ${x} ${y.toFixed(1)}`;
+        }
+        fg.setAttribute("d", d);
+      }
+      requestAnimationFrame(animateTelemetryWave);
+    })();
+
+    function buildRadarSVG(baseline) {
+      const axes = [
+        { key: "Energy", label: "Energy" },
+        { key: "Sleep quality", label: "Sleep" },
+        { key: "Digestive comfort", label: "Digestion" },
+        { key: "Mental clarity", label: "Clarity" },
+        { key: "Overall wellbeing", label: "Vitality" },
+        { key: "Daily stress", label: "Calm Balance", invert: true }
+      ];
+      const cx = 150, cy = 140, maxR = 92;
+      const rings = [1, 2, 3, 4, 5].map(lv => {
+        const r = (lv / 5) * maxR;
+        const pts = axes.map((_, i) => {
+          const ang = (i / axes.length) * Math.PI * 2 - Math.PI / 2;
+          return `${(cx + Math.cos(ang) * r).toFixed(1)},${(cy + Math.sin(ang) * r).toFixed(1)}`;
+        }).join(" ");
+        return `<polygon points="${pts}" fill="none" stroke="currentColor" stroke-opacity="${lv === 5 ? 0.26 : 0.12}" stroke-width="1" />`;
+      }).join("");
+
+      const spokes = axes.map((ax, i) => {
+        const ang = (i / axes.length) * Math.PI * 2 - Math.PI / 2;
+        const x2 = cx + Math.cos(ang) * maxR;
+        const y2 = cy + Math.sin(ang) * maxR;
+        const lx = cx + Math.cos(ang) * (maxR + 22);
+        const ly = cy + Math.sin(ang) * (maxR + 18);
+        return `
+          <line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="currentColor" stroke-opacity="0.15" />
+          <text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="10.5" font-weight="600" fill="currentColor" opacity="0.82">${ax.label}</text>
+        `;
+      }).join("");
+
+      const valPts = axes.map((ax, i) => {
+        const raw = typeof baseline[ax.key] === "number" ? baseline[ax.key] : 3;
+        const score = ax.invert ? (6 - raw) : raw;
+        const r = (Math.max(1, Math.min(5, score)) / 5) * maxR;
+        const ang = (i / axes.length) * Math.PI * 2 - Math.PI / 2;
+        return `${(cx + Math.cos(ang) * r).toFixed(1)},${(cy + Math.sin(ang) * r).toFixed(1)}`;
+      }).join(" ");
+
+      return `
+        <svg viewBox="0 0 300 280" style="width:100%;max-width:310px;height:auto;margin:0 auto;display:block;color:var(--text-primary);">
+          ${rings}
+          ${spokes}
+          <polygon points="${valPts}" fill="rgba(158, 74, 54, 0.24)" stroke="var(--accent)" stroke-width="2.2" />
+        </svg>
+      `;
+    }
+
+    function computeBellevueSynergy(a) {
+      const recs = [];
+      const stayInterests = Array.isArray(a.s1_q3) ? a.s1_q3 : [];
+      const goal = a.q9 || "";
+      const impact = a.q14 || "";
+
+      if (stayInterests.includes("Deep relaxation and stress recovery") || goal.includes("Sleep") || goal.includes("Stress") || ["Fatigue", "Stress", "Night waking", "Difficulty falling asleep"].includes(impact)) {
+        recs.push({
+          title: "Herbal Aromatherapy Massage & Thermal Oasis",
+          tag: "Nervous System & Circadian Reset",
+          why: "Down-regulates sympathetic stress prior to your S-Drive scan and prepares deep parasympathetic sleep recovery."
+        });
+        recs.push({
+          title: "Luminous Labs Brain Boost Red Light",
+          tag: "Mitochondrial & Cellular Energy",
+          why: "Photobiomodulation supports cellular ATP vitality and afternoon mental clarity alongside your 90-day micronutrient plan."
+        });
+      }
+      if (stayInterests.includes("Facial treatments and skin vitality") || goal.includes("Skin") || goal.includes("ageing") || impact === "Skin concerns") {
+        recs.push({
+          title: "Cellcosmet / Dr. Barbara Sturm / MyBlend Facial",
+          tag: "Inside-Out Cellular Radiance",
+          why: "Pairs topical Swiss cellular skincare at Le Grand Spa with internal antioxidant, collagen-cofactor, and fatty-acid nourishment."
+        });
+      }
+      if (stayInterests.includes("Lymphatic care") || impact === "Bloating" || goal.includes("Digestive")) {
+        recs.push({
+          title: "Manual Lymphatic Drainage & Detox Ritual",
+          tag: "Fluid Balance & Gut-Lymph Synergy",
+          why: "Supports gentle micro-circulation and detoxification pathways alongside your personalised Optimal Plate™."
+        });
+      }
+      if (recs.length === 0) {
+        recs.push({
+          title: "Essence of Le Grand Spa Bespoke Ritual",
+          tag: "Holistic Alpine Synchronisation",
+          why: "Harmonises muscular recovery and relaxation at 1,100m Gstaad while Jelena prepares your 96-indicator roadmap."
+        });
+      }
+      return recs.slice(0, 3);
+    }
+
+    function renderStep() {
+      const step = JOURNEY_STEPS[state.stepIndex];
+      const sci = SCIENCE_CONTEXT_BY_STEP[step.id];
+      updateHUD();
+      updateBioTelemetry();
+      updateSceneForStep(step);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      const scienceBannerHTML = (sci && sci.text) ? `
+        <div class="science-bridge">
+          <i data-lucide="microscope" style="width:18px;height:18px;color:var(--accent);flex-shrink:0;margin-top:2px;"></i>
+          <div>
+            <span class="science-bridge-tag">${escapeHtml(sci.tag)}</span>
+            <span>${escapeHtml(sci.text)}</span>
+          </div>
+        </div>
+      ` : "";
+
+      if (step.id === "stage1_bellevue") {
+        mainCard.innerHTML = `
+          <img class="hero-banner" src="https://storage.tally.so/bbacc130-f4ba-4736-a3b7-0ae07c057d15/Tally-Banner-1.png" alt="Le Grand Bellevue Alpine Lounge" onerror="this.style.display='none'" />
+          <div style="text-align:center;margin-bottom:22px;">
+            <img class="logo-center" src="https://storage.tally.so/0d89ff8a-2dd3-4c99-9ce6-24898cf0200c/TM-LOGO-WITH-SLOGAN-IVORY-BACK.png" alt="THE METHOD Logo" onerror="this.style.display='none'" />
+            <div class="stage-pill">${escapeHtml(step.eyebrow)}</div>
+            <h1 class="main-title">THE METHOD × LE GRAND BELLEVUE</h1>
+            <h2 class="sub-title">A journey designed around you.</h2>
+            <p class="italic-tagline">Even a short stay can begin a lasting wellness journey.</p>
+            <div class="intro-copy" style="max-width:640px;margin:0 auto;">
+              <p>Please take a moment to share your personal wellness goals and preferences so we can tailor your experience at Le Grand Bellevue.</p>
+              <p><strong>Please allow approximately 15–18 minutes for both stages.</strong></p>
+              <p>Step 1: Bellevue guest questions (2–3 minutes).<br/>Step 2: Full wellness questionnaire (12–15 minutes).</p>
+            </div>
+            <div style="text-align:left;">${scienceBannerHTML}</div>
+          </div>
+          <div class="question-list" id="q-container"></div>
+          <div class="nav-footer" style="justify-content:flex-end;">
+            <button class="btn-primary" id="btn-next">
+              <span>Continue your wellness journey</span>
+              <i data-lucide="arrow-right" style="width:16px;height:16px;"></i>
+            </button>
+          </div>
+          <p class="copyright-note">${COPYRIGHT_TEXT}</p>
+        `;
+        renderQuestionsContainer(step.id);
+      } else if (step.id === "stage1_thanks") {
+        mainCard.innerHTML = `
+          <div style="text-align:center;padding:24px 10px;">
+            <img class="logo-center" src="https://storage.tally.so/0d89ff8a-2dd3-4c99-9ce6-24898cf0200c/TM-LOGO-WITH-SLOGAN-IVORY-BACK.png" alt="THE METHOD Logo" onerror="this.style.display='none'" />
+            <div class="stage-pill">STAGE 1 COMPLETE</div>
+            <h1 class="main-title">Thank you for sharing your goals.</h1>
+            <p class="intro-copy" style="max-width:560px;margin:14px auto 28px;">
+              Your Bellevue stay preferences have been recorded. Please continue to your <strong>personal wellness questionnaire</strong> so Jelena can prepare your EpixLife assessment.
+            </p>
+            <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+              <button class="btn-secondary" id="btn-prev"><i data-lucide="arrow-left" style="width:16px;height:16px;"></i><span>Back</span></button>
+              <button class="btn-primary" id="btn-next"><span>Open Personal Wellness Questionnaire</span><i data-lucide="sparkles" style="width:16px;height:16px;"></i></button>
+            </div>
+          </div>
+        `;
+      } else if (step.id === "stage2_welcome") {
+        mainCard.innerHTML = `
+          <div style="text-align:center;">
+            <img class="logo-center" src="https://storage.tally.so/bfa4057d-2d8f-4948-abf4-9ff80c3c93a2/TM-LOGO-WITH-SLOGAN-IVORY-BACK.png" alt="THE METHOD Logo" onerror="this.style.display='none'" />
+            <div class="stage-pill">${escapeHtml(step.eyebrow)}</div>
+            <h1 class="main-title">A Journey Designed Around You</h1>
+            <img class="consultation-photo" src="https://media.base44.com/images/public/6a799df33a01867f7c8eb4fc/6b0a7eeb8_IMG_8290_1_.jpeg" alt="Jelena discussing personalised wellness with a client in a Swiss Alpine consultation room, with the Cell Wellbeing scanner on the table." onerror="this.style.display='none'" />
+            <div class="intro-copy" style="max-width:620px;margin:0 auto 26px;">
+              <p><strong>Your wellbeing is personal.</strong></p>
+              <p>This private questionnaire will help me understand your goals, lifestyle and current priorities, so I can prepare the EpixLife assessment and personalised wellness experience most relevant to you.</p>
+              <p>Please allow approximately 12–15 minutes.</p>
+            </div>
+            <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+              <button class="btn-secondary" id="btn-prev"><i data-lucide="arrow-left" style="width:16px;height:16px;"></i><span>Back</span></button>
+              <button class="btn-primary" id="btn-next"><span>Begin My Discovery</span><i data-lucide="arrow-right" style="width:16px;height:16px;"></i></button>
+            </div>
+            <p class="copyright-note">${COPYRIGHT_TEXT}</p>
+          </div>
+        `;
+      } else if (step.id === "sec_complete") {
+        const a = state.answers;
+        const baseline = a.q12 || {};
+        const synergies = computeBellevueSynergy(a);
+        const primaryImpact = a.q14 || a.q9 || "Cellular Energy & Recovery";
+        const sleepNote = a.q15 ? `Sleep window: ${a.q15} hrs` : "Circadian & sleep architecture";
+        const waterNote = a.q43 ? `Hydration: ${a.q43}/day` : "90-day Optimal Plate™ & hydration";
+
+        mainCard.innerHTML = `
+          <div style="text-align:center;">
+            <div class="stage-pill">THE METHOD™ × LE GRAND BELLEVUE · PRE-SCAN DOSSIER</div>
+            <h1 class="main-title">Thank You${a.q1 ? `, ${escapeHtml(a.q1)}` : ""}</h1>
+            <p class="intro-copy" style="max-width:640px;margin:10px auto 18px;">
+              Your Bellevue Digital Concierge & EpixLife baseline is calibrated across <strong>${calibratedCount} / 96 bio-indicator contexts</strong>, ready for Jelena’s needle-free S-Drive hair resonance scan at 1,100m Gstaad.
+            </p>
+          </div>
+
+          <div class="summary-grid">
+            <div class="summary-stat">
+              <div class="summary-stat-label">Bellevue Stay</div>
+              <div class="summary-stat-val" style="font-size:17px;">${escapeHtml(a.s1_q1 || "Dates to be confirmed")}</div>
+            </div>
+            <div class="summary-stat">
+              <div class="summary-stat-label">90-Day Primary Focus</div>
+              <div class="summary-stat-val" style="font-size:17px;">${escapeHtml(a.q9 || "Full Wellness Overview")}</div>
+            </div>
+            <div class="summary-stat">
+              <div class="summary-stat-label">Readiness Signal</div>
+              <div class="summary-stat-val">${a.q51 !== undefined ? `${a.q51} / 10` : "Calibrated"}</div>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin-bottom:22px;">
+            <div class="q-block" style="display:flex;flex-direction:column;justify-content:center;">
+              <div class="q-label" style="text-align:center;margin-bottom:4px;">6-Axis Homeostasis Baseline</div>
+              <div class="q-helper" style="text-align:center;margin-bottom:6px;">Pre-scan subjective profile prior to S-Drive resonance mapping</div>
+              ${buildRadarSVG(baseline)}
+            </div>
+
+            <div class="q-block">
+              <div class="q-label">Traffic-Light Pre-Scan Focus Tiers</div>
+              <div class="q-helper">How Jelena structures your 96 S-Drive indicators toward homeostasis:</div>
+              <div class="tier-row">
+                <span><span class="tier-dot" style="background:#C96850;"></span><strong>Priority Tier</strong></span>
+                <span style="color:var(--text-secondary);text-align:right;">${escapeHtml(primaryImpact)}</span>
+              </div>
+              <div class="tier-row">
+                <span><span class="tier-dot" style="background:#D4A253;"></span><strong>Advisory Tier</strong></span>
+                <span style="color:var(--text-secondary);text-align:right;">${escapeHtml(sleepNote)}</span>
+              </div>
+              <div class="tier-row">
+                <span><span class="tier-dot" style="background:#4E9A76;"></span><strong>90-Day Foundation</strong></span>
+                <span style="color:var(--text-secondary);text-align:right;">${escapeHtml(waterNote)}</span>
+              </div>
+
+              <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--input-border);font-size:12.5px;line-height:1.55;color:var(--text-secondary);">
+                <strong style="color:var(--text-primary);display:block;margin-bottom:3px;">Your Journey Continues Beyond Check-Out</strong>
+                1. <strong>3-Min Hair Scan at Bellevue</strong> (4 strands, zero needles)<br/>
+                2. <strong>Hamburg Digitization</strong> (800+ variables → 96 indicators)<br/>
+                3. <strong>90-Day Optimal Plate™</strong> (in-person or online from home)
+              </div>
+            </div>
+          </div>
+
+          <div class="q-block" style="margin-bottom:22px;">
+            <div class="q-label">Suggested Le Grand Spa Gstaad Treatment Synergy</div>
+            <div class="q-helper">Amplifying your stay treatments with internal 90-day cellular support:</div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:10px;">
+              ${synergies.map(s => `
+                <div style="padding:13px 14px;border-radius:12px;background:var(--input-bg);border:1px solid var(--accent-border);">
+                  <div style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:4px;">${escapeHtml(s.tag)}</div>
+                  <div style="font-weight:600;font-size:13.5px;color:var(--text-primary);margin-bottom:5px;">${escapeHtml(s.title)}</div>
+                  <div style="font-size:12px;line-height:1.48;color:var(--text-secondary);">${escapeHtml(s.why)}</div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="nav-footer">
+            <button class="btn-secondary" id="btn-prev"><i data-lucide="arrow-left" style="width:16px;height:16px;"></i><span>Review Answers</span></button>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn-secondary" id="btn-export-json"><i data-lucide="download" style="width:16px;height:16px;"></i><span>Export JSON</span></button>
+              <button class="btn-primary" onclick="window.print()"><i data-lucide="printer" style="width:16px;height:16px;"></i><span>Print / Save Dossier</span></button>
+            </div>
+          </div>
+          <p class="copyright-note">${COPYRIGHT_TEXT}</p>
+        `;
+        document.getElementById("btn-export-json")?.addEventListener("click", () => {
+          const blob = new Blob([JSON.stringify(state.answers, null, 2)], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = `THE_METHOD_Wellness_Discovery_${(state.answers.q1 || "Guest").replace(/\s+/g, "_")}.json`;
+          link.click();
+          URL.revokeObjectURL(url);
+        });
+      } else {
+        // Standard Section (sec_profile .. sec_movement)
+        const isLastForm = step.id === "sec_movement";
+        mainCard.innerHTML = `
+          <div class="section-header-box">
+            <div class="stage-pill">${escapeHtml(step.stage)}</div>
+            <h1 class="main-title">${escapeHtml(step.title)}</h1>
+            ${step.desc ? `<p class="section-desc">${escapeHtml(step.desc)}</p>` : ""}
+            ${scienceBannerHTML}
+          </div>
+          <div class="question-list" id="q-container"></div>
+          <div class="nav-footer">
+            <button class="btn-secondary" id="btn-prev"><i data-lucide="arrow-left" style="width:16px;height:16px;"></i><span>Back</span></button>
+            <button class="btn-primary" id="btn-next">
+              <span>${isLastForm ? "Submit →" : "Continue"}</span>
+              ${isLastForm ? "" : `<i data-lucide="arrow-right" style="width:16px;height:16px;"></i>`}
+            </button>
+          </div>
+          <p class="copyright-note">${COPYRIGHT_TEXT}</p>
+        `;
+        renderQuestionsContainer(step.id);
+      }
+
+      document.getElementById("btn-prev")?.addEventListener("click", () => {
+        if (state.stepIndex > 0) {
+          state.stepIndex--;
+          saveState();
+          renderStep();
+        }
+      });
+
+      document.getElementById("btn-next")?.addEventListener("click", () => {
+        if (QUESTIONS_BY_STEP[step.id] && !validateStep(step.id)) return;
+        if (state.stepIndex < JOURNEY_STEPS.length - 1) {
+          state.stepIndex++;
+          saveState();
+          triggerBioPulse();
+          renderStep();
+        }
+      });
+
+      gsap.fromTo(mainCard, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out", clearProps: "opacity,transform" });
+      lucide.createIcons();
+    }
+
+    function applyStyle(styleId) {
+      state.style = styleId;
+      document.body.setAttribute("data-style", styleId);
+      sanctuaryGroup.visible = styleId === "sanctuary";
+      silkGroup.visible = styleId === "silk";
+      botanicalGroup.visible = styleId === "botanical";
+      celestialGroup.visible = styleId === "celestial";
+      sdriveGroup.visible = styleId === "sdrive";
+      epigeneticGroup.visible = styleId === "epigenetic";
+      spectrumGroup.visible = styleId === "spectrum";
+      document.querySelectorAll(".style-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.style === styleId);
+      });
+      triggerBioPulse();
+      saveState();
+    }
+
+    document.querySelectorAll(".style-pill").forEach(btn => {
+      btn.addEventListener("click", () => applyStyle(btn.dataset.style));
+    });
+
+    // 3D Lab View (Pure 3D orbit toggle)
+    function setPure3D(active) {
+      isPure3D = active;
+      document.body.classList.toggle("pure-3d-mode", active);
+      document.getElementById("btn-pure-3d")?.classList.toggle("active", active);
+      if (!active) updateSceneForStep(JOURNEY_STEPS[state.stepIndex]);
+    }
+    document.getElementById("btn-pure-3d")?.addEventListener("click", () => setPure3D(!isPure3D));
+    document.getElementById("btn-exit-pure-3d")?.addEventListener("click", () => setPure3D(false));
+
+    // Telemetry minimize toggle
+    document.getElementById("telemetry-toggle")?.addEventListener("click", () => {
+      document.getElementById("telemetry-dock")?.classList.toggle("minimized");
+    });
+
+    // Sample Bellevue Guest Loader (Sophie · 2-Night Weekend Stay from Jelena's Workshop)
+    document.getElementById("btn-demo-sophie")?.addEventListener("click", () => {
+      state.answers = {
+        s1_q1: "12/12/2026 – 14/12/2026 (2 nights)",
+        s1_q2: "Nervous system recovery, overcoming afternoon fatigue, and winter skin radiance that lasts beyond Monday morning.",
+        s1_q3: ["Deep relaxation and stress recovery", "Facial treatments and skin vitality", "I am open to personalised recommendations"],
+        s1_q4: "Not yet — open to pairing with THE METHOD",
+        q1: "Sophie Laurent",
+        q2: "sophie.laurent@example.ch",
+        q3: "+41 79 555 11 00",
+        q4: "14.05.1984",
+        q5: "Female",
+        q6: "169",
+        q7: "61",
+        q8: "No significant change",
+        q9: "Energy & overall wellbeing",
+        q10: "Waking refreshed without afternoon brain fog, deeper uninterrupted sleep, and a clear 90-day Optimal Plate™ rhythm I can sustain while travelling.",
+        q11: "No",
+        q12: { "Energy": 2, "Sleep quality": 2, "Digestive comfort": 3, "Mental clarity": 3, "Overall wellbeing": 3, "Daily stress": 4 },
+        q12a: 2,
+        q13: ["Fatigue", "Night waking", "Stress", "Skin concerns"],
+        q14: "Fatigue",
+        q15: "6–7",
+        q15a: "15–30 minutes",
+        q16: ["Waking during the night", "Racing thoughts", "Waking feeling unrefreshed"],
+        q16a: "2",
+        q17: "Yes",
+        q17a: "Magnesium glycinate 300mg occasionally in the evening",
+        q18: "Occasionally",
+        q18a: 2,
+        q19: "Once per day",
+        q20: "Generally well-formed and easy to pass",
+        q21: "Occasionally",
+        q22: "Rarely",
+        q23: "No",
+        q24: "No",
+        q25: "I tolerate them well",
+        q26: "No",
+        q27: ["None"],
+        q28: "No",
+        q29: "No",
+        q29a: "Regular menstrual cycles",
+        q30: "No",
+        q30b: "No",
+        q31: "Yes",
+        q31a: "Vitamin D3 2000 IU, Magnesium glycinate",
+        q32: "6–12 months ago",
+        q33: "No",
+        q34: "No",
+        q35: "No",
+        q36: "No",
+        q37: ["Mediterranean-style"],
+        q38: "No",
+        q39: "2",
+        q40: "Most main meals",
+        q41: "2–3",
+        q41a: "1–3 days per week",
+        q42: "Daily",
+        q43: "1–1.5 L",
+        q44: "3",
+        q45: "1–2 days per week",
+        q45a: "No, never",
+        q45b: "No",
+        q46: "3",
+        q47: ["Walking", "Pilates", "Skiing/winter sports"],
+        q47a: "1",
+        q48: "45–60 minutes",
+        q48a: 3,
+        q49: "8–10",
+        q50: "No",
+        q50b: ["High workload or professional demands", "Frequent travel", "Difficulty maintaining consistent sleep routines"],
+        q50c: ["Artificial lighting or limited natural daylight"],
+        q50d: "The people around me positively support my wellbeing",
+        q51: 9,
+        q52: ["Work demands", "Travel", "Eating out / social occasions"],
+        q53: "Staying two nights in Gstaad — happy to do the 3-minute hair scan on Saturday morning and complete my 60-minute review online from Zurich next week.",
+        ack1: true,
+        ack2: true
+      };
+      state.previewMode = true;
+      previewBtn.classList.add("active");
+      state.stepIndex = JOURNEY_STEPS.length - 1; // Jump to Bespoke Pre-Scan Dossier
+      saveState();
+      setDrawer(false);
+      applyStyle("sdrive");
+      renderStep();
+    });
+
+    // Boot
+    applyTheme(state.theme);
+    applyStyle(state.style);
+    renderStep();
+  </script>
+</body>
+</html>
